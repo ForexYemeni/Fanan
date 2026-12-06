@@ -1,0 +1,39 @@
+{
+  "name": "fanan-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FANAN | فنّان — المنصة الملكية لحجز الفنانين والمواهب وتنظيم المناسبات",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p ${PORT:-3000}",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.88.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.0.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "jsdom": "^26.0.0",
+    "postcss": "^8.5.23",
+    "tailwindcss": "3.4.19",
+    "typescript": "^5.7.3",
+    "vitest": "5.1.2"
+  }
+}

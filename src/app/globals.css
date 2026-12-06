@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: only light !important;
+  --primary-navy: #08265C;
+  --royal-blue: #104A9C;
+  --deep-blue: #061B42;
+  --light-blue: #EAF1FC;
+  --pure-white: #FFFFFF;
+  --soft-white: #F7F9FD;
+  --luxury-gold: #D5AD59;
+  --light-gold: #F0D99E;
+  --text-dark: #14213D;
+  --text-muted: #718096;
+  --success: #168B68;
+  --danger: #D84A55;
+}
+
+@layer base {
+  html {
+    color-scheme: only light !important;
+    forced-color-adjust: none;
+    background-color: #F4F7FC;
+    color: #14213D;
+    font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    color-scheme: only light !important;
+    forced-color-adjust: none;
+    background-color: #F4F7FC;
+    color: #14213D;
+    min-height: 100vh;
+    max-width: 100vw;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  }
+
+  input, select, textarea, button {
+    color-scheme: only light;
+  }
+
+  ::selection {
+    background-color: rgba(16, 74, 156, 0.16);
+    color: #08265C;
+  }
+}
+
+/* تدرجات الأزرار الفاخرة المطابقة للمرجع البصري */
+.fanan-gold-pill {
+  background: linear-gradient(180deg, #F6E3B4 0%, #DFB864 52%, #C5963B 100%);
+  box-shadow:
+    0 10px 24px -6px rgba(213, 173, 89, 0.55),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    0 0 0 1px rgba(240, 217, 158, 0.85);
+}
+
+.fanan-navy-pill {
+  background: linear-gradient(180deg, #1352AE 0%, #08265C 58%, #061B42 100%);
+  box-shadow:
+    0 8px 20px -5px rgba(8, 38, 92, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.fanan-feature-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%);
+  box-shadow:
+    0 10px 24px -8px rgba(8, 38, 92, 0.09),
+    0 2px 6px -1px rgba(8, 38, 92, 0.04),
+    inset 0 1px 0 #FFFFFF;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F7FC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD8EE;
+  border-radius: 9999px;
+  border: 2px solid #F4F7FC;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #104A9C;
+}

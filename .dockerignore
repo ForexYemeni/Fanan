@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+.next
+out
+build
+coverage
+.playwright-cli
+*.log
+.env
+.env.*
+!.env.example
+Unselected files

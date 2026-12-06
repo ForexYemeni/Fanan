@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: fanan-web
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_APP_NAME
+        value: "FANAN | فنّان"
+      - key: NEXT_PUBLIC_DEFAULT_LOCALE
+        value: ar
+      - key: NEXT_PUBLIC_DEFAULT_CURRENCY
+        value: YER
+      - key: PLATFORM_DEFAULT_CURRENCY
+        value: YER
+      - key: PLATFORM_DEFAULT_COMMISSION_PERCENT
+        value: "10"
+      - key: PLATFORM_HOLD_EXPIRY_MINUTES
+        value: "120"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fanan-postgres
+          property: connectionString
+
+databases:
+  - name: fanan-postgres
+    databaseName: fanan
+    user: fanan_user
+    plan: basic-256mb

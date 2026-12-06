@@ -9,6 +9,7 @@ import {
   ChevronUp,
   MapPin,
   Search,
+  SlidersHorizontal,
   Wallet,
 } from 'lucide-react';
 import { YEMEN_AND_REGIONAL_CITIES } from '@/lib/constants/cities';
@@ -60,7 +61,10 @@ export function AdvancedSearchBar({
   const [date, setDate] = useState(initialDate);
   const [currency, setCurrency] = useState(initialCurrency);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [showFiltersRow, setShowFiltersRow] = useState(false);
   const [showMoreCategories, setShowMoreCategories] = useState(false);
+
+  const selectedCityObj = YEMEN_AND_REGIONAL_CITIES.find((c) => c.slug === city);
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -75,118 +79,164 @@ export function AdvancedSearchBar({
   };
 
   return (
-    <div className="space-y-4">
-      {/* شريط البحث الأبيض الفاخر المطابق للصورة المرجعية */}
+    <div className="space-y-3.5">
+      {/* شريط البحث الأبيض الدائري الفاخر المطابق تماماً للصورة المرجعية */}
       <form
         onSubmit={handleSubmit}
         aria-label="محرك البحث المتقدم عن الفنانين والخدمات"
-        className="w-full rounded-2xl lg:rounded-full border-2 border-[#EAF1FC] bg-[#FFFFFF] p-2 sm:p-2.5 shadow-search transition-all focus-within:border-[#104A9C]/50"
+        className="space-y-2.5"
       >
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
-          {/* أيقونة الموقع + حقل البحث الرئيسي */}
-          <div className="flex flex-1 items-center gap-2.5 px-2.5 py-1">
-            <MapPin
-              className="h-5 w-5 shrink-0 text-[#08265C]"
-              aria-hidden="true"
-            />
-            <span className="h-5 w-px bg-[#EAF1FC]" aria-hidden="true" />
-            <label htmlFor="hero-search-q" className="sr-only">
-              ابحث عن فنان أو خدمة
-            </label>
-            <input
-              id="hero-search-q"
-              type="text"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="ابحث عن فنان أو خدمة..."
-              className="min-h-[42px] w-full bg-transparent text-sm font-medium text-[#14213D] placeholder:text-[#718096] focus:outline-none"
-            />
+        <div className="flex items-center gap-2 rounded-full border border-[#D4E2F9] bg-[#FFFFFF] p-1.5 ps-3.5 shadow-[0_10px_28px_-6px_rgba(8,38,92,0.12)] transition-all focus-within:border-[#104A9C]">
+          {/* أيقونة الموقع الزرقاء لفتح/تحديد المدينة والتاريخ */}
+          <button
+            type="button"
+            onClick={() => setShowFiltersRow((prev) => !prev)}
+            aria-label="تحديد المدينة والتاريخ والعملة"
+            className="inline-flex shrink-0 items-center gap-1 text-[#08265C] hover:text-[#104A9C]"
+          >
+            <MapPin className="h-5 w-5 fill-[#08265C]/10 text-[#08265C]" />
+            {selectedCityObj && (
+              <span className="hidden sm:inline text-xs font-bold text-[#08265C]">
+                {selectedCityObj.nameAr}
+              </span>
+            )}
+          </button>
+
+          <span className="h-5 w-[1.5px] shrink-0 bg-[#DCE7F9]" aria-hidden="true" />
+
+          {/* حقل البحث النظيف */}
+          <input
+            id="hero-search-q"
+            type="text"
+            aria-label="ابحث عن فنان أو خدمة"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="ابحث عن فنان أو خدمة..."
+            className="min-w-0 flex-1 bg-transparent py-2 text-xs sm:text-sm font-semibold text-[#14213D] placeholder:text-[#718096] focus:outline-none"
+          />
+
+          {/* خيارات المدينة والتاريخ المباشرة على الشاشات المتوسطة والكبيرة */}
+          <div className="hidden md:flex items-center gap-2 border-s border-[#EAF1FC] ps-3">
+            <select
+              id="hero-search-city"
+              aria-label="المدينة"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              className="bg-transparent text-xs font-bold text-[#08265C] focus:outline-none cursor-pointer"
+            >
+              <option value="">كل المدن</option>
+              {YEMEN_AND_REGIONAL_CITIES.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.nameAr}
+                </option>
+              ))}
+            </select>
+
+            <span className="h-4 w-px bg-[#EAF1FC]" aria-hidden="true" />
+
+            <button
+              type="button"
+              onClick={() => setIsCalendarOpen(true)}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#08265C] hover:text-[#104A9C] whitespace-nowrap"
+            >
+              <CalendarDays className="h-4 w-4 text-[#104A9C]" />
+              <span>{date || 'اختر التاريخ'}</span>
+            </button>
+
+            <span className="h-4 w-px bg-[#EAF1FC]" aria-hidden="true" />
+
+            <select
+              id="hero-search-currency"
+              aria-label="عملة التسعير"
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value)}
+              className="bg-transparent text-xs font-bold text-[#08265C] focus:outline-none cursor-pointer"
+            >
+              {activeCurrencies.map((cur) => (
+                <option key={cur.code} value={cur.code}>
+                  {cur.code} ({cur.symbolAr})
+                </option>
+              ))}
+            </select>
           </div>
 
-          {/* اختيار المدينة + التاريخ + العملة + زر البحث الأزرق الملكي */}
-          <div className="grid grid-cols-2 gap-2 border-t border-[#EAF1FC] pt-2.5 sm:grid-cols-4 lg:flex lg:items-center lg:border-t-0 lg:pt-0">
-            {/* اختيار المدينة */}
-            <div className="lg:border-s lg:border-[#EAF1FC] lg:ps-3">
-              <label htmlFor="hero-search-city" className="sr-only">
-                المدينة
-              </label>
+          {/* زر خيارات سريعة للهاتف */}
+          <button
+            type="button"
+            onClick={() => setShowFiltersRow((prev) => !prev)}
+            aria-label="خيارات المدينة والتاريخ"
+            className="flex md:hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF4FC] text-[#08265C]"
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+          </button>
+
+          {/* زر البحث الكحلي البيضاوي البارز على اليسار كما في الصورة المرجعية */}
+          <button
+            type="submit"
+            aria-label="بحث"
+            className="fanan-navy-pill flex h-10 w-14 sm:h-11 sm:w-auto sm:px-6 shrink-0 items-center justify-center gap-2 rounded-full text-xs font-bold text-[#FFFFFF] transition hover:brightness-110 active:scale-[0.98]"
+          >
+            <Search className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.4} />
+            <span className="hidden sm:inline">بحث</span>
+          </button>
+        </div>
+
+        {/* شريط اختيار المدينة والتاريخ والعملة المدمج والأنيق للهاتف عند الحاجة */}
+        {showFiltersRow && (
+          <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[#DCE7F9] bg-[#FFFFFF] p-2.5 shadow-card md:hidden">
+            <select
+              aria-label="اختيار المدينة للجوال"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              className="h-9 rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-2 text-[11px] font-bold text-[#08265C] focus:outline-none"
+            >
+              <option value="">كل المدن</option>
+              {YEMEN_AND_REGIONAL_CITIES.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.nameAr}
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              onClick={() => setIsCalendarOpen(true)}
+              className="inline-flex h-9 items-center justify-center gap-1 rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-2 text-[11px] font-bold text-[#08265C]"
+            >
+              <CalendarDays className="h-3.5 w-3.5 text-[#104A9C] shrink-0" />
+              <span className="truncate">{date || 'التاريخ'}</span>
+            </button>
+
+            <div className="inline-flex h-9 items-center justify-center gap-1 rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-2">
+              <Wallet className="h-3.5 w-3.5 text-[#D5AD59] shrink-0" />
               <select
-                id="hero-search-city"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                className="min-h-[42px] w-full rounded-xl bg-[#F7F9FD] lg:bg-transparent px-3 text-xs font-bold text-[#08265C] focus:outline-none cursor-pointer"
+                aria-label="اختيار العملة للجوال"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+                className="w-full bg-transparent text-[11px] font-bold text-[#08265C] focus:outline-none"
               >
-                <option value="">كل المدن</option>
-                {YEMEN_AND_REGIONAL_CITIES.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.nameAr}
+                {activeCurrencies.map((cur) => (
+                  <option key={cur.code} value={cur.code}>
+                    {cur.code}
                   </option>
                 ))}
               </select>
             </div>
-
-            {/* اختيار التاريخ */}
-            <div className="lg:border-s lg:border-[#EAF1FC] lg:ps-3">
-              <button
-                id="hero-search-date-btn"
-                type="button"
-                onClick={() => setIsCalendarOpen(true)}
-                className="flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl bg-[#F7F9FD] lg:bg-transparent px-3 text-xs font-bold text-[#08265C] transition hover:text-[#104A9C]"
-              >
-                <span className="truncate">
-                  {date || 'اختر التاريخ'}
-                </span>
-                <CalendarDays className="h-4 w-4 shrink-0 text-[#104A9C]" />
-              </button>
-            </div>
-
-            {/* اختيار العملة */}
-            <div className="lg:border-s lg:border-[#EAF1FC] lg:ps-3">
-              <label htmlFor="hero-search-currency" className="sr-only">
-                العملة
-              </label>
-              <div className="flex min-h-[42px] items-center gap-1 rounded-xl bg-[#F7F9FD] lg:bg-transparent px-2.5">
-                <Wallet className="h-3.5 w-3.5 shrink-0 text-[#D5AD59]" />
-                <select
-                  id="hero-search-currency"
-                  aria-label="عملة التسعير"
-                  value={currency}
-                  onChange={(e) => setCurrency(e.target.value)}
-                  className="w-full bg-transparent text-xs font-bold text-[#08265C] focus:outline-none cursor-pointer"
-                >
-                  {activeCurrencies.map((cur) => (
-                    <option key={cur.code} value={cur.code}>
-                      {cur.code} ({cur.symbolAr})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* زر البحث الكحلي الملكي */}
-            <button
-              type="submit"
-              aria-label="بحث"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl lg:rounded-full bg-[#08265C] px-5 lg:px-6 text-xs font-bold text-[#FFFFFF] shadow-navyCta transition hover:bg-[#104A9C] active:scale-[0.98]"
-            >
-              <Search className="h-4 w-4" />
-              <span className="lg:hidden xl:inline">بحث</span>
-            </button>
           </div>
-        </div>
+        )}
       </form>
 
-      {/* شريط كبسولات التصنيفات السريعة أسفل البحث كما في الصورة المرجعية */}
+      {/* كبسولات التصنيفات البيضاء أسفل البحث تماماً كما في الصورة المرجعية */}
       {showQuickCategories && (
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           {PRIMARY_QUICK_CATEGORIES.map((item) => (
             <Link
               key={item.slug}
               href={`/artists?category=${item.slug}`}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#EAF1FC] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-bold text-[#08265C] shadow-xs transition hover:-translate-y-0.5 hover:border-[#D5AD59] hover:shadow-card"
+              className="inline-flex h-9 sm:h-10 items-center gap-1.5 rounded-full border border-[#DCE7F9] bg-[#FFFFFF] px-3 sm:px-4 text-[11.5px] sm:text-xs font-extrabold text-[#14213D] shadow-[0_4px_12px_-3px_rgba(8,38,92,0.08)] transition hover:-translate-y-0.5 hover:border-[#D5AD59] hover:text-[#08265C]"
             >
-              <CategoryIcon iconKey={item.iconKey} className="h-4 w-4" />
-              <span>{item.labelAr}</span>
+              <CategoryIcon iconKey={item.iconKey} className="h-4 w-4 shrink-0" />
+              <span className="whitespace-nowrap">{item.labelAr}</span>
             </Link>
           ))}
 
@@ -195,10 +245,10 @@ export function AdvancedSearchBar({
               <Link
                 key={item.slug}
                 href={`/artists?category=${item.slug}`}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#D5AD59]/45 bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-bold text-[#08265C] shadow-xs transition hover:bg-[#F7F9FD]"
+                className="inline-flex h-9 sm:h-10 items-center gap-1.5 rounded-full border border-[#D5AD59]/55 bg-[#FFFFFF] px-3 sm:px-4 text-[11.5px] sm:text-xs font-extrabold text-[#08265C] shadow-xs transition hover:bg-[#F7F9FD]"
               >
-                <CategoryIcon iconKey={item.iconKey} className="h-4 w-4" />
-                <span>{item.labelAr}</span>
+                <CategoryIcon iconKey={item.iconKey} className="h-4 w-4 shrink-0" />
+                <span className="whitespace-nowrap">{item.labelAr}</span>
               </Link>
             ))}
 
@@ -206,13 +256,13 @@ export function AdvancedSearchBar({
             type="button"
             onClick={() => setShowMoreCategories((prev) => !prev)}
             aria-expanded={showMoreCategories}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#EAF1FC] bg-[#F7F9FD] px-4 py-1.5 text-xs font-bold text-[#08265C] transition hover:border-[#104A9C]/35 hover:bg-[#EAF1FC]"
+            className="inline-flex h-9 sm:h-10 items-center gap-1 rounded-full border border-[#DCE7F9] bg-[#FFFFFF] px-3.5 text-[11.5px] sm:text-xs font-extrabold text-[#14213D] shadow-[0_4px_12px_-3px_rgba(8,38,92,0.08)] transition hover:border-[#104A9C]/40 hover:text-[#08265C]"
           >
             <span>{showMoreCategories ? 'أقل' : 'المزيد'}</span>
             {showMoreCategories ? (
-              <ChevronUp className="h-3.5 w-3.5 text-[#104A9C]" />
+              <ChevronUp className="h-3.5 w-3.5 text-[#08265C]" />
             ) : (
-              <ChevronDown className="h-3.5 w-3.5 text-[#104A9C]" />
+              <ChevronDown className="h-3.5 w-3.5 text-[#08265C]" />
             )}
           </button>
         </div>

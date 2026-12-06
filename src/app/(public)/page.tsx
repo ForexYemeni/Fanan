@@ -32,48 +32,48 @@ import { LuxuryEmptyState } from '@/components/ui/EmptyState';
 const PLATFORM_FEATURES = [
   {
     title: 'فنانون ومكاتب موثقة',
-    icon: <Star className="h-6 w-6 text-[#08265C] fill-[#08265C]" />,
-    goldDot: true,
+    icon: <Star className="h-5 w-5 sm:h-6 sm:w-6 text-[#08265C] fill-[#08265C]" />,
+    goldAccent: true,
   },
   {
     title: 'حجز مرن وسهل',
-    icon: <CalendarCheck2 className="h-6 w-6 text-[#08265C]" />,
-    goldDot: false,
+    icon: <CalendarCheck2 className="h-5 w-5 sm:h-6 sm:w-6 text-[#08265C]" />,
+    goldAccent: false,
   },
   {
     title: 'محادثات مباشرة',
-    icon: <MessageSquareText className="h-6 w-6 text-[#08265C]" />,
-    goldDot: false,
+    icon: <MessageSquareText className="h-5 w-5 sm:h-6 sm:w-6 text-[#08265C]" />,
+    goldAccent: false,
   },
   {
     title: 'دفع آمن وموثوق',
-    icon: <ShieldCheck className="h-6 w-6 text-[#08265C]" />,
-    goldDot: false,
+    icon: <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6 text-[#08265C]" />,
+    goldAccent: false,
   },
   {
     title: 'اتفاقيات حجز ملزمة',
-    icon: <Handshake className="h-6 w-6 text-[#08265C]" />,
-    goldDot: false,
+    icon: <Handshake className="h-5 w-5 sm:h-6 sm:w-6 text-[#08265C]" />,
+    goldAccent: false,
   },
   {
-    title: 'ضمان الفنان البديل للطوارئ',
-    icon: <RefreshCcw className="h-6 w-6 text-[#104A9C]" />,
-    goldDot: true,
+    title: 'ضمان الفنان البديل',
+    icon: <RefreshCcw className="h-5 w-5 sm:h-6 sm:w-6 text-[#104A9C]" />,
+    goldAccent: true,
   },
   {
     title: 'تقييمات حقيقية',
-    icon: <BarChart3 className="h-6 w-6 text-[#08265C]" />,
-    goldDot: false,
+    icon: <BarChart3 className="h-5 w-5 sm:h-6 sm:w-6 text-[#08265C]" />,
+    goldAccent: false,
   },
   {
     title: 'عروض وخصومات',
-    icon: <BadgePercent className="h-6 w-6 text-[#08265C]" />,
-    goldDot: false,
+    icon: <BadgePercent className="h-5 w-5 sm:h-6 sm:w-6 text-[#08265C]" />,
+    goldAccent: false,
   },
   {
     title: 'دعم فني متخصص',
-    icon: <Headset className="h-6 w-6 text-[#08265C]" />,
-    goldDot: false,
+    icon: <Headset className="h-5 w-5 sm:h-6 sm:w-6 text-[#08265C]" />,
+    goldAccent: false,
   },
 ] as const;
 
@@ -81,175 +81,153 @@ export default async function HomePage() {
   const snapshot = await getMarketplaceHomeSnapshot();
 
   return (
-    <div className="space-y-16 sm:space-y-24 pb-20">
-      {/* 1. HERO SECTION الملكي الأزرق والذهبي مع المنحنيات البيضاء والذهبية */}
-      <section className="relative overflow-hidden bg-royal-hero text-[#FFFFFF]">
-        {/* منحنى علوي رفيع أبيض وذهبي يفصل الهيدر الأبيض عن القسم الأزرق الملكي */}
+    <div className="space-y-12 sm:space-y-20 pb-20 bg-[#F4F7FC]">
+      {/* 1. HERO SECTION البانورامي المتكامل المطابق للصورة المرجعية على الهاتف والحاسوب */}
+      <section className="relative overflow-hidden bg-[#061B42] text-[#FFFFFF]">
+        {/* الخلفية البانورامية للمسرح الأزرق الملكي مع العود والأورج والميكروفون وسماعات DJ على اليسار */}
+        <div className="pointer-events-none absolute inset-0 z-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/hero-panoramic-stage.jpg"
+            alt="مسرح فنّان — العود والأورج والميكروفون وسماعات DJ"
+            className="h-full w-full object-cover object-[18%_center] sm:object-left"
+          />
+          {/* طبقة دمج ملكية متدرجة تجعل النصوص العربية واضحة جداً يميناً وتُبقي الآلات متوهجة يساراً */}
+          <div className="absolute inset-0 bg-gradient-to-l from-[#041434]/95 via-[#08265C]/80 to-[#061B42]/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#041434]/90 via-transparent to-[#041434]/35" />
+        </div>
+
+        {/* المنحنى العلوي الأبيض والذهبي */}
         <div
           className="pointer-events-none relative z-10 -mt-px w-full overflow-hidden leading-none"
           aria-hidden="true"
         >
           <svg
-            viewBox="0 0 1440 54"
+            viewBox="0 0 1440 52"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-full sm:h-10"
+            className="h-5 w-full sm:h-9"
             preserveAspectRatio="none"
           >
             <path
-              d="M0 0H1440V18C1180 52 840 6 480 28C240 42 95 26 0 12V0Z"
-              fill="#FFFFFF"
+              d="M0 0H1440V22C1160 50 790 4 420 26C190 40 70 28 0 14V0Z"
+              fill="#F5F8FE"
             />
             <path
-              d="M0 13C115 28 255 43 485 29C845 7 1182 52 1440 19"
+              d="M0 15C85 29 205 41 425 27C795 5 1162 50 1440 23"
               stroke="#D5AD59"
-              strokeWidth="2.5"
+              strokeWidth="2.8"
             />
           </svg>
         </div>
 
-        {/* إضاءة مسرحية زرقاء ناعمة في الخلفية */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(16,74,156,0.45),transparent_55%),radial-gradient(circle_at_20%_65%,rgba(213,173,89,0.14),transparent_48%)]"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-4 pb-16 sm:px-6 sm:pt-8 sm:pb-24 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* النص الرئيسي والأزرار (يمين في RTL) */}
-            <div className="lg:col-span-7 space-y-5 text-center lg:text-start">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#D5AD59]/45 bg-[#08265C]/75 px-4 py-1.5 text-xs font-bold text-[#F0D99E] backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5 text-[#D5AD59]" />
-                <span>{BRAND.subtitleAr}</span>
-              </div>
-
-              <h1 className="font-display font-extrabold tracking-tight">
-                <span className="block text-3xl sm:text-5xl lg:text-[54px] leading-tight text-[#FFFFFF]">
-                  فنّان <span className="font-light text-[#D5AD59]">|</span>{' '}
-                  <span dir="ltr" className="tracking-wider">
-                    FANAN
-                  </span>
+        {/* محتوى الـ Hero التناسقي (النص يميناً والآلات ظاهرة يساراً حتى على شاشات الهواتف) */}
+        <div className="relative z-10 mx-auto max-w-7xl px-3.5 pt-3 pb-12 sm:px-6 sm:pt-8 sm:pb-20 lg:px-8">
+          <div className="ms-0 max-w-[63%] min-[420px]:max-w-[60%] sm:max-w-xl lg:max-w-2xl space-y-2.5 sm:space-y-4 text-start">
+            <h1 className="font-display font-extrabold tracking-tight">
+              <span className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 text-[22px] min-[390px]:text-[25px] sm:text-5xl lg:text-[54px] leading-tight text-[#FFFFFF] drop-shadow-sm">
+                <span>فنّان</span>
+                <span className="font-light text-[#D5AD59]">|</span>
+                <span dir="ltr" className="tracking-wider">
+                  FANAN
                 </span>
-                <span className="mt-3 block text-2xl sm:text-4xl font-extrabold leading-[1.35] text-[#FFFFFF]">
-                  {BRAND.sloganLine1Ar}
-                </span>
-                <span className="mt-1 block text-2xl sm:text-4xl font-extrabold leading-[1.35] text-[#F0D99E]">
-                  {BRAND.sloganLine2Ar}
-                </span>
-              </h1>
+              </span>
 
-              {/* فاصل زخرفي ذهبي رفيع مطابق للصورة المرجعية */}
-              <div
-                aria-hidden="true"
-                className="flex items-center justify-center lg:justify-start gap-2.5 py-0.5"
-              >
-                <span className="h-[1px] w-14 bg-gradient-to-l from-[#D5AD59] to-transparent" />
-                <span className="h-2 w-2 rotate-45 bg-[#D5AD59]" />
-                <span className="h-1.5 w-1.5 rotate-45 bg-[#F0D99E]" />
-                <span className="h-[1px] w-14 bg-gradient-to-r from-[#D5AD59] to-transparent" />
-              </div>
+              <span className="mt-2 block text-[17px] min-[390px]:text-[19px] sm:text-3xl lg:text-4xl font-extrabold leading-[1.35] text-[#FFFFFF]">
+                {BRAND.sloganLine1Ar}
+              </span>
+              <span className="mt-0.5 block text-[18px] min-[390px]:text-[20px] sm:text-3xl lg:text-4xl font-extrabold leading-[1.35] text-[#E8C472]">
+                {BRAND.sloganLine2Ar}
+              </span>
+            </h1>
 
-              <p className="mx-auto lg:mx-0 max-w-2xl text-sm sm:text-base leading-[1.9] text-[#EAF1FC]/90">
-                احجز نخبة الفنانين، عازفي العود والأورج، الفرق الموسيقية، وخدمات التصوير والصوتيات وتنظيم المناسبات عبر منصة رسمية موثوقة، وتقويم ذكي يمنع تضارب المواعيد، وتسعير مرن بالريال اليمني والعملات المعتمدة.
-              </p>
-
-              {/* زرا الدعوة لاتخاذ إجراء مطابقان للصورة المرجعية */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-2">
-                <Link
-                  href="/artists"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-gold-cta px-7 text-sm sm:text-base font-extrabold text-[#08265C] shadow-goldCta border border-[#F0D99E] transition hover:brightness-[1.04] active:scale-[0.99]"
-                >
-                  <Search className="h-4 w-4 text-[#08265C]" strokeWidth={2.4} />
-                  <span>استكشف الفنانين والخدمات</span>
-                  <ArrowLeft className="h-4 w-4 text-[#08265C]" strokeWidth={2.4} />
-                </Link>
-
-                <HeroShowcaseTrigger />
-              </div>
+            {/* الزخرفة الذهبية الرفيعة بنجمة رباعية كما في الصورة المرجعية */}
+            <div
+              aria-hidden="true"
+              className="flex items-center justify-start gap-2 py-0.5"
+            >
+              <span className="h-[1px] w-10 sm:w-16 bg-gradient-to-l from-[#D5AD59] to-transparent" />
+              <span className="h-2 w-2 rotate-45 bg-[#D5AD59]" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#F0D99E]" />
+              <span className="h-[1px] w-10 sm:w-16 bg-gradient-to-r from-[#D5AD59] to-transparent" />
             </div>
 
-            {/* الصورة الفنية المسرحية الكبيرة (العود + الأورج + الميكروفون + سماعات DJ) */}
-            <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div
-                  aria-hidden="true"
-                  className="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-[#D5AD59]/30 via-[#104A9C]/25 to-transparent blur-xl"
-                />
-                <div className="relative overflow-hidden rounded-[1.75rem] border border-[#D5AD59]/45 bg-[#061B42] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/hero-navy-stage.jpg"
-                    alt="مسرح منصة فنّان — العود العربي والأورج والميكروفون الاحترافي وسماعات DJ"
-                    className="h-64 sm:h-80 lg:h-[360px] w-full object-cover object-center"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061B42]/55 via-transparent to-transparent" />
-                </div>
-              </div>
-            </div>
+            <p className="text-[11.5px] min-[390px]:text-xs sm:text-base leading-[1.8] text-[#EAF1FC]/95 drop-shadow-xs">
+              احجز نخبة الفنانين، عازفي العود والأورج، الفرق الموسيقية، وخدمات التصوير والصوتيات وتنظيم المناسبات عبر منصة رسمية موثوقة، وتقويم ذكي يمنع تضارب المواعيد، وتسعير مرن بالريال اليمني والعملات المعتمدة.
+            </p>
+          </div>
+
+          {/* شريط أزرار الإجراء الأفقية المتجاوبة (ذهبي يميناً + كحلي بإطار ذهبي يساراً تماماً كما في المرجع) */}
+          <div className="mt-5 sm:mt-7 flex flex-row items-center justify-start gap-2 sm:gap-3.5">
+            <Link
+              href="/artists"
+              className="fanan-gold-pill inline-flex h-11 sm:h-12 flex-1 sm:flex-initial items-center justify-center gap-1.5 sm:gap-2.5 rounded-full px-4 sm:px-7 text-xs sm:text-sm font-extrabold text-[#14213D] transition hover:brightness-[1.03] active:scale-[0.99] whitespace-nowrap"
+            >
+              <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#14213D] shrink-0" strokeWidth={2.5} />
+              <span>استكشف الفنانين والخدمات</span>
+              <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#14213D] shrink-0" strokeWidth={2.5} />
+            </Link>
+
+            <HeroShowcaseTrigger />
           </div>
         </div>
 
-        {/* منحنى سفلي أبيض وذهبي ناعم يفصل الـ Hero عن بطاقات المميزات */}
+        {/* المنحنى السفلي الأبيض والذهبي الانسيابي الفاصل */}
         <div
           className="pointer-events-none relative z-10 -mb-px w-full overflow-hidden leading-none"
           aria-hidden="true"
         >
           <svg
-            viewBox="0 0 1440 84"
+            viewBox="0 0 1440 76"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="h-10 w-full sm:h-16"
+            className="h-9 w-full sm:h-14"
             preserveAspectRatio="none"
           >
             <path
-              d="M0 24C280 82 640 -8 1020 42C1215 67 1355 56 1440 34V84H0V24Z"
-              fill="#EAF1FC"
-              fillOpacity="0.65"
+              d="M0 18C290 74 670 -6 1050 40C1235 62 1365 52 1440 30V76H0V18Z"
+              fill="#E5EEFB"
             />
             <path
-              d="M0 38C310 90 690 6 1060 52C1240 74 1365 62 1440 44V84H0V38Z"
-              fill="#F7F9FD"
+              d="M0 32C310 84 695 8 1070 48C1245 66 1370 56 1440 38V76H0V32Z"
+              fill="#F4F7FC"
             />
             <path
-              d="M0 36C310 88 690 4 1060 50C1240 72 1365 60 1440 42"
+              d="M0 28C305 80 690 4 1065 45C1242 64 1368 54 1440 35"
               stroke="#D5AD59"
-              strokeWidth="2.5"
+              strokeWidth="2.8"
             />
           </svg>
         </div>
       </section>
 
-      {/* 2. بطاقات المميزات التسع + شريط البحث الفاخر والتصنيفات السريعة (مطابق للمرجع) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-10 relative z-20 space-y-8">
-        {/* شبكة بطاقات المميزات البيضاء الفاخرة */}
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-3">
-          {PLATFORM_FEATURES.map((feat, idx) => (
+      {/* 2. شبكة بطاقات المميزات البيضاء الفاخرة + شريط البحث الدائري وكبسولات التصنيفات */}
+      <section className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 -mt-5 sm:-mt-8 relative z-20 space-y-6 sm:space-y-8">
+        {/* شبكة متناسقة 3×3 على الهاتف والحاسوب (9 بطاقات بيضاء فاخرة بدون أي بطاقة يتيمة) */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+          {PLATFORM_FEATURES.map((feat) => (
             <div
               key={feat.title}
-              className={`group flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-[#EAF1FC] bg-[#FFFFFF] px-3 py-4 sm:p-5 text-center shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D5AD59]/55 hover:shadow-cardHover ${
-                idx === PLATFORM_FEATURES.length - 1
-                  ? 'col-span-2 sm:col-span-1'
-                  : ''
-              }`}
+              className="fanan-feature-card group flex flex-col items-center justify-center gap-2 rounded-2xl border border-[#DCE7F9] px-2 py-3.5 sm:p-5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D5AD59]"
             >
-              <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF1FC]/75 transition-colors group-hover:bg-[#EAF1FC]">
+              <div className="relative flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-[#EDF3FC] transition-colors group-hover:bg-[#E2ECFA]">
                 {feat.icon}
-                {feat.goldDot && (
+                {feat.goldAccent && (
                   <span
                     aria-hidden="true"
-                    className="absolute -top-1 -end-1 h-3 w-3 rounded-full border-2 border-[#FFFFFF] bg-[#D5AD59]"
+                    className="absolute -top-0.5 -end-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#FFFFFF] bg-[#D5AD59]"
                   />
                 )}
               </div>
-              <h2 className="font-display text-xs sm:text-sm font-extrabold text-[#14213D] group-hover:text-[#08265C]">
+              <h2 className="font-display text-[11px] min-[390px]:text-xs sm:text-sm font-extrabold leading-snug text-[#14213D] group-hover:text-[#08265C]">
                 {feat.title}
               </h2>
             </div>
           ))}
         </div>
 
-        {/* شريط البحث الفاخر وأسفله كبسولات التصنيفات */}
-        <div className="pt-2">
+        {/* شريط البحث الأبيض الدائري الفاخر وأسفله التصنيفات السريعة */}
+        <div>
           <AdvancedSearchBar
             initialCurrency={snapshot.defaultCurrency}
             showQuickCategories={true}
@@ -260,7 +238,7 @@ export default async function HomePage() {
       {/* 3. التصنيفات الفنية العشرة الكاملة */}
       <section
         id="categories"
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8"
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8"
       >
         <SectionHeading
           eyebrow="القطاعات الفنية المتكاملة"
@@ -269,7 +247,7 @@ export default async function HomePage() {
           action={
             <Link
               href="/artists"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#104A9C]/25 bg-[#FFFFFF] px-4 py-2 text-xs font-bold text-[#08265C] shadow-xs transition hover:border-[#08265C] hover:bg-[#EAF1FC]/50"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE7F9] bg-[#FFFFFF] px-4 py-2 text-xs font-bold text-[#08265C] shadow-xs transition hover:border-[#08265C]"
             >
               <span>عرض دليل الفنانين</span>
               <ArrowLeft className="h-3.5 w-3.5 text-[#104A9C]" />
@@ -282,12 +260,12 @@ export default async function HomePage() {
             <Link
               key={cat.slug}
               href={`/artists?category=${cat.slug}`}
-              className="group rounded-royal border border-[#EAF1FC] bg-[#FFFFFF] p-4 sm:p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#D5AD59] hover:shadow-cardHover"
+              className="fanan-feature-card group rounded-2xl border border-[#DCE7F9] p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#D5AD59]"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] transition-colors group-hover:border-[#D5AD59]/50 group-hover:bg-[#EAF1FC]/60">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#EAF1FC] bg-[#F2F6FD] transition-colors group-hover:border-[#D5AD59]/50">
                 <CategoryIcon iconKey={cat.iconKey} className="h-5 w-5" />
               </div>
-              <h3 className="mt-3.5 font-display text-sm sm:text-base font-extrabold text-[#08265C] group-hover:text-[#104A9C]">
+              <h3 className="mt-3 font-display text-sm sm:text-base font-extrabold text-[#08265C] group-hover:text-[#104A9C]">
                 {cat.nameAr}
               </h3>
               <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#718096]">
@@ -299,7 +277,7 @@ export default async function HomePage() {
       </section>
 
       {/* 4. فنانون مميزون */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         <SectionHeading
           eyebrow="نخبة المنصة"
           title="فنانون مميزون"
@@ -329,7 +307,7 @@ export default async function HomePage() {
             action={
               <Link
                 href="/register?role=ARTIST"
-                className="inline-flex min-h-[42px] items-center rounded-full bg-gold-cta px-6 text-xs font-bold text-[#08265C] shadow-sm border border-[#F0D99E] transition hover:brightness-105"
+                className="fanan-gold-pill inline-flex min-h-[42px] items-center rounded-full px-6 text-xs font-extrabold text-[#14213D] transition hover:brightness-105"
               >
                 انضم كأول فنان موثّق
               </Link>
@@ -339,83 +317,74 @@ export default async function HomePage() {
       </section>
 
       {/* 5. الأكثر طلباً + المتاحون في أقرب موعد + أحدث الفنانين */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         <SectionHeading
           eyebrow="حركة السوق الحية"
           title="الأكثر طلباً • المتاحون في أقرب موعد • أحدث المنضمين"
           description="تصنيف فوري يعتمد حصرياً على سجلات الحجوزات المكتملة وتقويم التوفر الفعلي في قاعدة البيانات."
         />
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-          <LuxuryCard className="p-6 flex flex-col justify-between gap-5">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#EAF1FC] bg-[#F7F9FD] px-3 py-1.5 text-xs font-bold text-[#08265C]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <LuxuryCard className="p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="space-y-2.5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#EAF1FC] bg-[#F7F9FD] px-3 py-1 text-xs font-bold text-[#08265C]">
                 <TrendingUp className="h-4 w-4 text-[#104A9C]" />
                 الأكثر طلباً
               </div>
-              <h3 className="font-display text-xl font-extrabold text-[#08265C]">
+              <h3 className="font-display text-lg font-extrabold text-[#08265C]">
                 الأعلى إكمالاً للحجوزات المؤكدة
               </h3>
               <p className="text-xs leading-relaxed text-[#718096]">
                 يُرتّب هذا القسم الفنانين تلقائياً وفق عدد الحجوزات المكتملة ومعدل التقييم الفعلي بعد كل مناسبة.
               </p>
             </div>
-            <div className="rounded-xl border border-dashed border-[#104A9C]/20 bg-[#F7F9FD] p-4 text-xs text-[#718096]">
-              لا توجد حجوزات مكتملة مسجلة بعد — يبدأ الترتيب تلقائياً مع أول حجز مؤكد.
-            </div>
             <Link
               href="/artists?sortBy=most_requested"
-              className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-4 py-2.5 text-xs font-bold text-[#08265C] hover:border-[#104A9C]/40 hover:bg-[#EAF1FC]/50 transition"
+              className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-4 py-2 text-xs font-bold text-[#08265C] hover:border-[#104A9C]/40 transition"
             >
               <span>تصفح حسب الأكثر طلباً</span>
               <ArrowLeft className="h-4 w-4 text-[#104A9C]" />
             </Link>
           </LuxuryCard>
 
-          <LuxuryCard className="p-6 flex flex-col justify-between gap-5">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#168B68]/25 bg-[#168B68]/10 px-3 py-1.5 text-xs font-bold text-[#168B68]">
+          <LuxuryCard className="p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="space-y-2.5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#168B68]/25 bg-[#168B68]/10 px-3 py-1 text-xs font-bold text-[#168B68]">
                 <Clock className="h-4 w-4 text-[#168B68]" />
                 المتاحون في أقرب موعد
               </div>
-              <h3 className="font-display text-xl font-extrabold text-[#08265C]">
+              <h3 className="font-display text-lg font-extrabold text-[#08265C]">
                 جاهزية فورية للمناسبات القريبة
               </h3>
               <p className="text-xs leading-relaxed text-[#718096]">
                 يعرض الفنانين الذين يملكون فترات متاحة (`AVAILABLE`) خلال الأيام السبعة القادمة دون أي تعارض زمني.
               </p>
             </div>
-            <div className="rounded-xl border border-dashed border-[#104A9C]/20 bg-[#F7F9FD] p-4 text-xs text-[#718096]">
-              استخدم فلتر التاريخ التفاعلي للتحقق الفوري من توفر الفنانين في يوم مناسبتك.
-            </div>
             <Link
               href="/artists?availableOnly=true&sortBy=nearest_available"
-              className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-4 py-2.5 text-xs font-bold text-[#08265C] hover:border-[#104A9C]/40 hover:bg-[#EAF1FC]/50 transition"
+              className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-4 py-2 text-xs font-bold text-[#08265C] hover:border-[#104A9C]/40 transition"
             >
               <span>البحث عن المتاحين قريباً</span>
               <ArrowLeft className="h-4 w-4 text-[#104A9C]" />
             </Link>
           </LuxuryCard>
 
-          <LuxuryCard className="p-6 flex flex-col justify-between gap-5">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#D5AD59]/45 bg-[#F0D99E]/25 px-3 py-1.5 text-xs font-bold text-[#08265C]">
+          <LuxuryCard className="p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="space-y-2.5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#D5AD59]/45 bg-[#F0D99E]/25 px-3 py-1 text-xs font-bold text-[#08265C]">
                 <BadgeCheck className="h-4 w-4 text-[#D5AD59]" />
                 أحدث الفنانين
               </div>
-              <h3 className="font-display text-xl font-extrabold text-[#08265C]">
+              <h3 className="font-display text-lg font-extrabold text-[#08265C]">
                 مواهب ومكاتب منضمة حديثاً
               </h3>
               <p className="text-xs leading-relaxed text-[#718096]">
                 يبرز الفنانين المستقلين وفناني المكاتب المعتمدين حديثاً بعد اجتياز مراجعة التوثيق وجودة الأعمال.
               </p>
             </div>
-            <div className="rounded-xl border border-dashed border-[#104A9C]/20 bg-[#F7F9FD] p-4 text-xs text-[#718096]">
-              بانتظار اعتماد الدفعة الأولى من ملفات الفنانين في بوابة التوثيق.
-            </div>
             <Link
               href="/artists?sortBy=newest"
-              className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-4 py-2.5 text-xs font-bold text-[#08265C] hover:border-[#104A9C]/40 hover:bg-[#EAF1FC]/50 transition"
+              className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-4 py-2 text-xs font-bold text-[#08265C] hover:border-[#104A9C]/40 transition"
             >
               <span>استعراض الأحدث انضماماً</span>
               <ArrowLeft className="h-4 w-4 text-[#104A9C]" />
@@ -426,7 +395,7 @@ export default async function HomePage() {
 
       {/* 6. عروض مميزة وشفافية التسعير بالريال اليمني */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-royal border border-[#D5AD59]/50 bg-gradient-to-br from-[#08265C] via-[#104A9C] to-[#061B42] p-6 sm:p-10 text-[#FFFFFF] shadow-cardHover">
+        <div className="overflow-hidden rounded-royal border border-[#D5AD59]/55 bg-gradient-to-br from-[#08265C] via-[#104A9C] to-[#061B42] p-6 sm:p-10 text-[#FFFFFF] shadow-cardHover">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-4">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#F0D99E]/40 bg-[#FFFFFF]/10 px-3.5 py-1 text-xs font-bold text-[#F0D99E]">
@@ -440,19 +409,19 @@ export default async function HomePage() {
                 تتيح منصة فنّان التفاوض المباشر الموثّق بين العميل والفنان أو المكتب الفني، مع تثبيت السعر النهائي ونسبة العمولة في اتفاقية رسمية غير قابلة للتلاعب، ومراجعة دقيقة لسندات التحويل قبل الاعتماد.
               </p>
               <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3 text-xs">
-                <div className="rounded-xl border border-[#FFFFFF]/15 bg-[#FFFFFF]/10 p-3.5 backdrop-blur-xs">
+                <div className="rounded-xl border border-[#FFFFFF]/15 bg-[#FFFFFF]/10 p-3.5">
                   <span className="text-[#EAF1FC]/75">العملة الافتراضية</span>
                   <p className="mt-1 font-display text-base font-extrabold text-[#F0D99E]">
                     الريال اليمني ({formatMoney(100000, 'YER')})
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#FFFFFF]/15 bg-[#FFFFFF]/10 p-3.5 backdrop-blur-xs">
+                <div className="rounded-xl border border-[#FFFFFF]/15 bg-[#FFFFFF]/10 p-3.5">
                   <span className="text-[#EAF1FC]/75">العملات القابلة للتحكم</span>
                   <p className="mt-1 font-display text-base font-extrabold text-[#FFFFFF]">
                     YER • SAR • USD • AED
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#FFFFFF]/15 bg-[#FFFFFF]/10 p-3.5 backdrop-blur-xs">
+                <div className="rounded-xl border border-[#FFFFFF]/15 bg-[#FFFFFF]/10 p-3.5">
                   <span className="text-[#EAF1FC]/75">نسبة عمولة المنصة</span>
                   <p className="mt-1 font-display text-base font-extrabold text-[#F0D99E]">
                     {snapshot.defaultCommissionPercent}% (مخصصة لكل فنان)
@@ -472,7 +441,7 @@ export default async function HomePage() {
                 <div className="flex flex-wrap gap-2.5 pt-1">
                   <Link
                     href="/book"
-                    className="inline-flex min-h-[42px] items-center rounded-full bg-gold-cta px-5 text-xs font-bold text-[#08265C] shadow-sm border border-[#F0D99E]"
+                    className="fanan-gold-pill inline-flex min-h-[42px] items-center rounded-full px-5 text-xs font-extrabold text-[#14213D]"
                   >
                     بدء معالج طلب حجز
                   </Link>
@@ -490,7 +459,7 @@ export default async function HomePage() {
       </section>
 
       {/* 7. آراء العملاء الموثّقة */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         <SectionHeading
           eyebrow="تقييمات حقيقية بعد إتمام المناسبات"
           title="آراء العملاء"

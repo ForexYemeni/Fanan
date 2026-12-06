@@ -43,10 +43,10 @@ export function HeroShowcaseTrigger() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full border border-[#D5AD59]/80 bg-[#061B42]/75 px-6 text-sm font-bold text-[#FFFFFF] backdrop-blur-sm transition hover:border-[#F0D99E] hover:bg-[#08265C]"
+        className="inline-flex h-11 sm:h-12 shrink-0 items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-[#D5AD59]/90 bg-[#041537]/80 px-3.5 sm:px-6 text-[11.5px] sm:text-sm font-bold text-[#FFFFFF] shadow-md backdrop-blur-sm transition hover:border-[#F0D99E] hover:bg-[#08265C] whitespace-nowrap"
       >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F0D99E] text-[#08265C]">
-          <Play className="h-3 w-3 fill-[#08265C]" />
+        <span className="flex h-5 w-5 sm:h-6 sm:w-6 shrink-0 items-center justify-center rounded-full bg-[#F0D99E] text-[#08265C]">
+          <Play className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#08265C]" />
         </span>
         <span>شاهد عرض المنصة</span>
       </button>
@@ -89,7 +89,7 @@ export function HeroShowcaseTrigger() {
             <Link
               href="/book"
               onClick={() => setOpen(false)}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-gold-cta px-5 text-xs font-bold text-[#08265C] shadow-sm"
+              className="fanan-gold-pill inline-flex min-h-[42px] items-center gap-2 rounded-full px-5 text-xs font-extrabold text-[#08265C]"
             >
               <span>تجربة معالج الحجز الآن</span>
               <ArrowLeft className="h-4 w-4" />

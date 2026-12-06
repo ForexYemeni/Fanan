@@ -43,39 +43,39 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed bottom-5 start-5 z-50 flex w-full max-w-sm flex-col gap-2.5 px-4 sm:px-0"
+        className="pointer-events-none fixed bottom-4 inset-x-4 sm:inset-x-auto sm:start-5 z-50 flex w-auto sm:w-full max-w-sm flex-col gap-2.5"
       >
         {toasts.map((item) => (
           <div
             key={item.id}
             role="status"
             className={cn(
-              'pointer-events-auto flex items-start gap-3 rounded-xl border bg-[#191919] p-4 text-[#F7F4ED] shadow-luxury transition-all',
-              item.tone === 'success' && 'border-[#238B65]/70',
-              item.tone === 'error' && 'border-[#B94747]/75',
-              item.tone === 'info' && 'border-[#C6A15B]/55'
+              'pointer-events-auto flex items-start gap-3 rounded-xl border bg-[#FFFFFF] p-4 text-[#14213D] shadow-cardHover transition-all',
+              item.tone === 'success' && 'border-[#168B68]/45 border-s-4 border-s-[#168B68]',
+              item.tone === 'error' && 'border-[#D84A55]/45 border-s-4 border-s-[#D84A55]',
+              item.tone === 'info' && 'border-[#104A9C]/35 border-s-4 border-s-[#08265C]'
             )}
           >
             {item.tone === 'success' && (
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#238B65]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#168B68]" />
             )}
             {item.tone === 'error' && (
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#B94747]" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#D84A55]" />
             )}
             {item.tone === 'info' && (
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#C6A15B]" />
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#104A9C]" />
             )}
             <div className="flex-1 text-xs leading-relaxed">
-              <p className="font-semibold text-sm text-[#F7F4ED]">{item.title}</p>
+              <p className="font-bold text-sm text-[#08265C]">{item.title}</p>
               {item.description && (
-                <p className="mt-0.5 text-[#929292]">{item.description}</p>
+                <p className="mt-0.5 text-[#718096]">{item.description}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dismiss(item.id)}
               aria-label="إغلاق التنبيه"
-              className="text-[#929292] hover:text-[#F7F4ED]"
+              className="text-[#718096] hover:text-[#08265C]"
             >
               <X className="h-4 w-4" />
             </button>

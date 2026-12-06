@@ -6,14 +6,14 @@ import { formatMoney } from '@/lib/currency';
 import { LuxuryCard } from '@/components/ui/Card';
 
 /**
- * بطاقة عرض الفنان العامة — تعرض فقط البيانات المهنية المصرّح بها،
- * ولا تعرض أبداً أي بيانات خاصة بالعملاء أو تفاصيل حجوزاتهم.
+ * بطاقة الفنان العامة بالهوية الجديدة (أبيض نقي + عناوين زرقاء ملكية + لمسات ذهبية).
+ * لا تعرض مطلقاً أي بيانات خاصة بالعملاء أو تفاصيل حجوزاتهم.
  */
 export function ArtistCard({ artist }: { artist: PublicArtistSummary }) {
   return (
     <LuxuryCard className="group overflow-hidden flex flex-col justify-between">
       <div>
-        <div className="relative h-52 w-full overflow-hidden bg-[#101010]">
+        <div className="relative h-56 w-full overflow-hidden bg-gradient-to-br from-[#08265C] to-[#061B42]">
           {artist.coverUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -22,17 +22,18 @@ export function ArtistCard({ artist }: { artist: PublicArtistSummary }) {
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#191919] to-[#101010] text-[#C6A15B]/40">
-              <span className="font-display text-lg">{artist.categoryNameAr}</span>
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#104A9C] via-[#08265C] to-[#061B42] text-[#F0D99E]">
+              <span className="font-display text-lg font-bold">
+                {artist.categoryNameAr}
+              </span>
             </div>
           )}
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#191919] to-transparent" />
-          <span className="absolute top-3 start-3 rounded-full border border-[#C6A15B]/45 bg-[#101010]/85 px-3 py-1 text-xs font-medium text-[#E2C98F] backdrop-blur-sm">
+          <span className="absolute top-3 start-3 rounded-full border border-[#D5AD59]/60 bg-[#FFFFFF]/95 px-3 py-1 text-xs font-bold text-[#08265C] shadow-sm">
             {artist.categoryNameAr}
           </span>
           {artist.isVerified && (
-            <span className="absolute top-3 end-3 inline-flex items-center gap-1 rounded-full border border-[#238B65]/60 bg-[#101010]/85 px-2.5 py-1 text-[11px] font-medium text-[#F7F4ED]">
-              <BadgeCheck className="h-3.5 w-3.5 text-[#238B65]" />
+            <span className="absolute top-3 end-3 inline-flex items-center gap-1 rounded-full bg-[#168B68] px-2.5 py-1 text-[11px] font-bold text-[#FFFFFF] shadow-sm">
+              <BadgeCheck className="h-3.5 w-3.5" />
               موثّق
             </span>
           )}
@@ -41,31 +42,31 @@ export function ArtistCard({ artist }: { artist: PublicArtistSummary }) {
         <div className="p-5 space-y-3">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h3 className="font-display text-lg font-bold text-[#F7F4ED] group-hover:text-[#E2C98F] transition-colors">
+              <h3 className="font-display text-lg font-extrabold text-[#08265C] group-hover:text-[#104A9C] transition-colors">
                 {artist.stageName}
               </h3>
-              <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-[#929292]">
-                <MapPin className="h-3.5 w-3.5 text-[#C6A15B]" />
+              <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-[#718096]">
+                <MapPin className="h-3.5 w-3.5 text-[#104A9C]" />
                 {artist.cityNameAr}
               </p>
             </div>
             {artist.averageRating !== null && (
-              <div className="inline-flex items-center gap-1 rounded-lg border border-[#C6A15B]/30 bg-[#101010] px-2 py-1 text-xs font-semibold text-[#E2C98F]">
-                <Star className="h-3.5 w-3.5 fill-[#C6A15B] text-[#C6A15B]" />
+              <div className="inline-flex items-center gap-1 rounded-lg border border-[#D5AD59]/45 bg-[#F0D99E]/25 px-2 py-1 text-xs font-bold text-[#08265C]">
+                <Star className="h-3.5 w-3.5 fill-[#D5AD59] text-[#D5AD59]" />
                 {artist.averageRating.toFixed(1)}
               </div>
             )}
           </div>
 
           {artist.officeName && (
-            <p className="inline-flex items-center gap-1.5 text-xs text-[#929292]">
-              <Building2 className="h-3.5 w-3.5 text-[#C6A15B]" />
+            <p className="inline-flex items-center gap-1.5 text-xs text-[#718096]">
+              <Building2 className="h-3.5 w-3.5 text-[#08265C]" />
               إدارة: {artist.officeName}
             </p>
           )}
 
           {artist.nearestAvailableDate && (
-            <p className="inline-flex items-center gap-1.5 text-xs text-[#238B65]">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#168B68]">
               <CalendarCheck className="h-3.5 w-3.5" />
               أقرب موعد متاح: {artist.nearestAvailableDate}
             </p>
@@ -73,16 +74,16 @@ export function ArtistCard({ artist }: { artist: PublicArtistSummary }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-[#F7F4ED]/10 px-5 py-4">
+      <div className="flex items-center justify-between border-t border-[#EAF1FC] bg-[#F7F9FD]/65 px-5 py-4">
         <div>
-          <span className="block text-[11px] text-[#929292]">يبدأ السعر الأساسي من</span>
-          <span className="font-display text-base font-bold text-[#E2C98F]">
+          <span className="block text-[11px] text-[#718096]">يبدأ السعر من</span>
+          <span className="font-display text-base font-extrabold text-[#08265C]">
             {formatMoney(artist.startingPrice, artist.currencyCode)}
           </span>
         </div>
         <Link
           href={`/artists/${artist.slug}`}
-          className="inline-flex h-9 items-center justify-center rounded-lg border border-[#C6A15B]/60 px-4 text-xs font-semibold text-[#E2C98F] transition hover:bg-[#C6A15B] hover:text-[#101010]"
+          className="inline-flex min-h-[38px] items-center justify-center rounded-full bg-gold-cta px-4 text-xs font-bold text-[#08265C] shadow-sm border border-[#F0D99E] transition hover:brightness-105"
         >
           عرض الملف والحجز
         </Link>

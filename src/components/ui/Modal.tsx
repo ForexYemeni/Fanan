@@ -39,36 +39,42 @@ export function LuxuryModal({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
     >
       <div
-        className="fixed inset-0 bg-[#101010]/85 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-[#061B42]/60 backdrop-blur-sm transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
         className={cn(
-          'relative z-10 w-full rounded-royal border border-[#C6A15B]/40 bg-[#191919] p-6 text-[#F7F4ED] shadow-luxury',
+          'relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-royal border border-[#EAF1FC] bg-[#FFFFFF] text-[#14213D] shadow-modal',
           maxWidthClass
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#F7F4ED]/10 pb-4">
-          <div>
-            <h3 className="font-display text-lg font-bold text-[#F7F4ED]">{title}</h3>
-            {subtitle && (
-              <p className="mt-1 text-xs text-[#929292]">{subtitle}</p>
-            )}
+        {/* شريط تمييز ملكي أزرق وذهبي أعلى النافذة */}
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#08265C] via-[#D5AD59] to-[#104A9C]" />
+        <div className="p-5 sm:p-6">
+          <div className="flex items-start justify-between gap-4 border-b border-[#EAF1FC] pb-4">
+            <div>
+              <h3 className="font-display text-lg font-extrabold text-[#08265C]">
+                {title}
+              </h3>
+              {subtitle && (
+                <p className="mt-1 text-xs text-[#718096]">{subtitle}</p>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="إغلاق النافذة"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] text-[#718096] transition hover:border-[#08265C]/30 hover:text-[#08265C]"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="إغلاق النافذة"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#F7F4ED]/10 text-[#929292] transition hover:border-[#C6A15B]/50 hover:text-[#F7F4ED]"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="mt-5">{children}</div>
         </div>
-        <div className="mt-5">{children}</div>
       </div>
     </div>
   );

@@ -18,7 +18,7 @@ export const LuxuryInput = React.forwardRef<HTMLInputElement, LuxuryInputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-xs font-medium text-[#F7F4ED]/90"
+            className="text-xs font-bold text-[#14213D]"
           >
             {label}
           </label>
@@ -27,20 +27,20 @@ export const LuxuryInput = React.forwardRef<HTMLInputElement, LuxuryInputProps>(
           ref={ref}
           id={inputId}
           className={cn(
-            'h-11 w-full rounded-xl border bg-[#101010] px-3.5 text-sm text-[#F7F4ED] placeholder:text-[#929292]/75 transition-colors focus:outline-none focus:ring-2 focus:ring-[#C6A15B]/70',
+            'min-h-[44px] w-full rounded-xl border bg-[#F7F9FD] px-3.5 text-sm text-[#14213D] placeholder:text-[#718096]/80 transition-all focus:bg-[#FFFFFF] focus:outline-none focus:ring-2',
             error
-              ? 'border-[#B94747] focus:border-[#B94747]'
-              : 'border-[#F7F4ED]/12 hover:border-[#C6A15B]/40 focus:border-[#C6A15B]',
+              ? 'border-[#D84A55] focus:border-[#D84A55] focus:ring-[#D84A55]/20'
+              : 'border-[#EAF1FC] hover:border-[#104A9C]/40 focus:border-[#104A9C] focus:ring-[#104A9C]/15',
             className
           )}
           {...props}
         />
         {error ? (
-          <p role="alert" className="text-xs text-[#B94747]">
+          <p role="alert" className="text-xs font-medium text-[#D84A55]">
             {error}
           </p>
         ) : (
-          hint && <p className="text-xs text-[#929292]">{hint}</p>
+          hint && <p className="text-xs text-[#718096]">{hint}</p>
         )}
       </div>
     );
@@ -63,7 +63,7 @@ export const LuxurySelect = React.forwardRef<HTMLSelectElement, LuxurySelectProp
         {label && (
           <label
             htmlFor={selectId}
-            className="text-xs font-medium text-[#F7F4ED]/90"
+            className="text-xs font-bold text-[#14213D]"
           >
             {label}
           </label>
@@ -72,10 +72,10 @@ export const LuxurySelect = React.forwardRef<HTMLSelectElement, LuxurySelectProp
           ref={ref}
           id={selectId}
           className={cn(
-            'h-11 w-full rounded-xl border bg-[#101010] px-3.5 text-sm text-[#F7F4ED] transition-colors focus:outline-none focus:ring-2 focus:ring-[#C6A15B]/70',
+            'min-h-[44px] w-full rounded-xl border bg-[#F7F9FD] px-3.5 text-sm text-[#14213D] transition-all focus:bg-[#FFFFFF] focus:outline-none focus:ring-2',
             error
-              ? 'border-[#B94747]'
-              : 'border-[#F7F4ED]/12 hover:border-[#C6A15B]/40 focus:border-[#C6A15B]',
+              ? 'border-[#D84A55] focus:ring-[#D84A55]/20'
+              : 'border-[#EAF1FC] hover:border-[#104A9C]/40 focus:border-[#104A9C] focus:ring-[#104A9C]/15',
             className
           )}
           {...props}
@@ -83,7 +83,7 @@ export const LuxurySelect = React.forwardRef<HTMLSelectElement, LuxurySelectProp
           {children}
         </select>
         {error && (
-          <p role="alert" className="text-xs text-[#B94747]">
+          <p role="alert" className="text-xs font-medium text-[#D84A55]">
             {error}
           </p>
         )}
@@ -104,7 +104,7 @@ export function StatusPill({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium',
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold',
         meta.badgeClass,
         className
       )}

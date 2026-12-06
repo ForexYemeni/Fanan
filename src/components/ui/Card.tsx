@@ -16,11 +16,11 @@ export function LuxuryCard({
   return (
     <div
       className={cn(
-        'rounded-royal bg-[#191919] text-[#F7F4ED] transition-all duration-300',
+        'rounded-royal bg-[#FFFFFF] text-[#14213D] transition-all duration-300',
         goldBorder
-          ? 'border border-[#C6A15B]/40 shadow-luxury'
-          : 'border border-[#F7F4ED]/10 shadow-subtle hover:border-[#C6A15B]/30',
-        elevated && 'bg-[#1d1d1d]',
+          ? 'border border-[#D5AD59]/55 shadow-cardHover ring-1 ring-[#F0D99E]/35'
+          : 'border border-[#EAF1FC] shadow-card hover:border-[#104A9C]/25 hover:shadow-cardHover',
+        elevated && 'shadow-cardHover',
         className
       )}
       {...props}
@@ -35,7 +35,7 @@ interface StatCardProps {
   value: string;
   hint?: string;
   icon?: React.ReactNode;
-  accent?: 'gold' | 'success' | 'danger' | 'neutral';
+  accent?: 'navy' | 'gold' | 'success' | 'danger' | 'neutral';
 }
 
 export function StatCard({
@@ -43,19 +43,20 @@ export function StatCard({
   value,
   hint,
   icon,
-  accent = 'gold',
+  accent = 'navy',
 }: StatCardProps) {
   const accentClasses = {
-    gold: 'text-[#E2C98F] bg-[#C6A15B]/12 border-[#C6A15B]/30',
-    success: 'text-[#238B65] bg-[#238B65]/12 border-[#238B65]/35',
-    danger: 'text-[#B94747] bg-[#B94747]/12 border-[#B94747]/35',
-    neutral: 'text-[#929292] bg-[#F7F4ED]/5 border-[#F7F4ED]/15',
+    navy: 'text-[#08265C] bg-[#EAF1FC] border-[#104A9C]/15',
+    gold: 'text-[#08265C] bg-[#F0D99E]/35 border-[#D5AD59]/45',
+    success: 'text-[#168B68] bg-[#168B68]/10 border-[#168B68]/25',
+    danger: 'text-[#D84A55] bg-[#D84A55]/10 border-[#D84A55]/25',
+    neutral: 'text-[#718096] bg-[#F7F9FD] border-[#EAF1FC]',
   }[accent];
 
   return (
     <LuxuryCard className="p-5 flex flex-col justify-between gap-4">
       <div className="flex items-start justify-between gap-3">
-        <span className="text-xs font-medium text-[#929292] leading-relaxed">
+        <span className="text-xs font-semibold text-[#718096] leading-relaxed">
           {label}
         </span>
         {icon && (
@@ -70,10 +71,10 @@ export function StatCard({
         )}
       </div>
       <div>
-        <p className="font-display text-2xl font-bold tracking-tight text-[#F7F4ED]">
+        <p className="font-display text-2xl font-extrabold tracking-tight text-[#08265C]">
           {value}
         </p>
-        {hint && <p className="mt-1 text-xs text-[#929292]">{hint}</p>}
+        {hint && <p className="mt-1 text-xs text-[#718096]">{hint}</p>}
       </div>
     </LuxuryCard>
   );
@@ -97,22 +98,25 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'flex flex-col gap-4 md:flex-row md:items-end md:justify-between',
+        'flex flex-col gap-3.5 md:flex-row md:items-end md:justify-between',
         align === 'center' && 'items-center text-center md:flex-col md:items-center'
       )}
     >
       <div className="max-w-2xl space-y-2">
         {eyebrow && (
-          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-[#C6A15B]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C6A15B]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#D5AD59]/40 bg-[#FFFFFF] px-3 py-1 text-xs font-bold tracking-wide text-[#08265C] shadow-sm">
+            <span
+              className="h-2 w-2 rotate-45 bg-[#D5AD59]"
+              aria-hidden="true"
+            />
             {eyebrow}
           </span>
         )}
-        <h2 className="font-display text-2xl font-bold text-[#F7F4ED] sm:text-3xl">
+        <h2 className="font-display text-2xl font-extrabold text-[#08265C] sm:text-3xl">
           {title}
         </h2>
         {description && (
-          <p className="text-sm leading-relaxed text-[#929292] sm:text-base">
+          <p className="text-sm leading-relaxed text-[#718096] sm:text-base">
             {description}
           </p>
         )}

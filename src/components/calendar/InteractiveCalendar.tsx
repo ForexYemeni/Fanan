@@ -37,6 +37,8 @@ const ARABIC_WEEKDAYS = [
   'الجمعة',
 ] as const;
 
+const ARABIC_WEEKDAYS_SHORT = ['سبت', 'أحد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع'] as const;
+
 const ARABIC_MONTHS = [
   'يناير',
   'فبراير',
@@ -76,7 +78,6 @@ function parseIsoDate(iso?: string): Date {
   return new Date();
 }
 
-// تحويل فهرس يوم الأسبوع في JS (0=الأحد..6=السبت) إلى ترتيب يبدأ بالسبت (0=السبت..6=الجمعة)
 function toSaturdayFirstIndex(jsDay: number): number {
   return (jsDay + 1) % 7;
 }
@@ -174,21 +175,21 @@ export function InteractiveCalendar({
   return (
     <div
       className={cn(
-        'rounded-royal border border-[#F7F4ED]/10 bg-[#191919] text-[#F7F4ED]',
-        compact ? 'p-4' : 'p-5 sm:p-6'
+        'rounded-royal border border-[#EAF1FC] bg-[#FFFFFF] text-[#14213D] shadow-card',
+        compact ? 'p-3.5 sm:p-4' : 'p-4 sm:p-6'
       )}
     >
-      {/* شريط التحكم العلوي للتقويم */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F7F4ED]/10 pb-4">
+      {/* رأس التقويم التفاعلي (ملائم للهواتف والحواسيب) */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAF1FC] pb-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#C6A15B]/35 bg-[#101010] text-[#C6A15B]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#EAF1FC] bg-[#EAF1FC]/70 text-[#08265C]">
             <CalendarIcon className="h-4 w-4" />
           </span>
           <div>
-            <h3 className="font-display text-base font-bold text-[#F7F4ED]">
+            <h3 className="font-display text-base font-extrabold text-[#08265C]">
               {headerLabel}
             </h3>
-            <p className="text-[11px] text-[#929292]">
+            <p className="text-[11px] text-[#718096]">
               التوقيت المحلي المعتمد (توقيت صنعاء UTC+3)
             </p>
           </div>
@@ -199,7 +200,7 @@ export function InteractiveCalendar({
             <div
               role="tablist"
               aria-label="نمط عرض التقويم"
-              className="inline-flex rounded-xl border border-[#F7F4ED]/10 bg-[#101010] p-1"
+              className="inline-flex rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] p-1"
             >
               {(
                 [
@@ -215,10 +216,10 @@ export function InteractiveCalendar({
                   aria-selected={viewMode === tab.id}
                   onClick={() => setViewMode(tab.id)}
                   className={cn(
-                    'rounded-lg px-2.5 py-1 text-xs font-medium transition',
+                    'min-h-[34px] rounded-lg px-3 py-1 text-xs font-bold transition',
                     viewMode === tab.id
-                      ? 'bg-[#C6A15B] text-[#101010]'
-                      : 'text-[#929292] hover:text-[#F7F4ED]'
+                      ? 'bg-[#08265C] text-[#FFFFFF] shadow-sm'
+                      : 'text-[#718096] hover:text-[#08265C]'
                   )}
                 >
                   {tab.label}
@@ -232,14 +233,14 @@ export function InteractiveCalendar({
               type="button"
               onClick={() => navigate(-1)}
               aria-label="الفترة السابقة"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#F7F4ED]/12 bg-[#101010] text-[#F7F4ED] hover:border-[#C6A15B]/50"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#EAF1FC] bg-[#F7F9FD] text-[#08265C] hover:border-[#104A9C]/40"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={goToday}
-              className="h-8 rounded-lg border border-[#F7F4ED]/12 bg-[#101010] px-2.5 text-xs text-[#E2C98F] hover:border-[#C6A15B]/50"
+              className="h-9 rounded-lg border border-[#EAF1FC] bg-[#EAF1FC]/65 px-3 text-xs font-bold text-[#08265C] hover:bg-[#EAF1FC]"
             >
               اليوم
             </button>
@@ -247,7 +248,7 @@ export function InteractiveCalendar({
               type="button"
               onClick={() => navigate(1)}
               aria-label="الفترة التالية"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#F7F4ED]/12 bg-[#101010] text-[#F7F4ED] hover:border-[#C6A15B]/50"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#EAF1FC] bg-[#F7F9FD] text-[#08265C] hover:border-[#104A9C]/40"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -255,17 +256,18 @@ export function InteractiveCalendar({
         </div>
       </div>
 
-      {/* العرض الشهري */}
+      {/* العرض الشهري المتجاوب مع الهاتف */}
       {viewMode === 'month' && (
         <div className="mt-4">
-          <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-medium text-[#929292]">
-            {ARABIC_WEEKDAYS.map((day) => (
+          <div className="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[11px] font-bold text-[#08265C]">
+            {ARABIC_WEEKDAYS.map((day, idx) => (
               <div key={day} className="py-1.5">
-                {day}
+                <span className="hidden sm:inline">{day}</span>
+                <span className="sm:hidden">{ARABIC_WEEKDAYS_SHORT[idx]}</span>
               </div>
             ))}
           </div>
-          <div className="mt-1 grid grid-cols-7 gap-1.5">
+          <div className="mt-1 grid grid-cols-7 gap-1 sm:gap-1.5">
             {monthCells.map((cell, index) => {
               if (!cell) {
                 return <div key={`empty-${index}`} className="h-11 sm:h-14" />;
@@ -289,19 +291,21 @@ export function InteractiveCalendar({
                   }}
                   aria-label={`${cell.dateIso} - ${CALENDAR_STATUS_META[status].labelAr}`}
                   className={cn(
-                    'group relative flex h-11 sm:h-14 flex-col items-center justify-center rounded-xl border text-xs transition',
+                    'group relative flex h-11 sm:h-14 flex-col items-center justify-center rounded-xl border text-xs font-bold transition',
                     isSelected
-                      ? 'border-[#C6A15B] bg-[#C6A15B]/20 text-[#F7F4ED] ring-1 ring-[#C6A15B]'
-                      : 'border-[#F7F4ED]/8 bg-[#101010]/80 text-[#F7F4ED] hover:border-[#C6A15B]/45',
+                      ? 'border-[#D5AD59] bg-[#08265C] text-[#FFFFFF] ring-2 ring-[#F0D99E]'
+                      : CALENDAR_STATUS_META[status].cellClass,
                     isBlocked && 'opacity-45 cursor-not-allowed',
-                    isToday && !isSelected && 'border-[#E2C98F]/45'
+                    isToday && !isSelected && 'border-[#104A9C] ring-1 ring-[#104A9C]/30'
                   )}
                 >
-                  <span className="font-semibold">{cell.dayNumber}</span>
+                  <span>{cell.dayNumber}</span>
                   <span
                     className={cn(
                       'mt-1 h-1.5 w-1.5 rounded-full',
-                      CALENDAR_STATUS_META[status].dotClass
+                      isSelected
+                        ? 'bg-[#D5AD59]'
+                        : CALENDAR_STATUS_META[status].dotClass
                     )}
                     aria-hidden="true"
                   />
@@ -331,20 +335,34 @@ export function InteractiveCalendar({
                 className={cn(
                   'flex flex-row sm:flex-col items-center justify-between sm:justify-center gap-2 rounded-xl border p-3 text-start sm:text-center transition',
                   isSelected
-                    ? 'border-[#C6A15B] bg-[#C6A15B]/15'
-                    : 'border-[#F7F4ED]/10 bg-[#101010] hover:border-[#C6A15B]/40'
+                    ? 'border-[#D5AD59] bg-[#08265C] text-[#FFFFFF]'
+                    : 'border-[#EAF1FC] bg-[#F7F9FD] hover:border-[#104A9C]/40'
                 )}
               >
                 <div>
-                  <p className="text-xs text-[#929292]">{day.dayName}</p>
-                  <p className="font-display text-base font-bold text-[#F7F4ED]">
+                  <p
+                    className={cn(
+                      'text-xs',
+                      isSelected ? 'text-[#F0D99E]' : 'text-[#718096]'
+                    )}
+                  >
+                    {day.dayName}
+                  </p>
+                  <p
+                    className={cn(
+                      'font-display text-base font-bold',
+                      isSelected ? 'text-[#FFFFFF]' : 'text-[#08265C]'
+                    )}
+                  >
                     {day.dayNumber} {day.monthName}
                   </p>
                 </div>
                 <span
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px]',
-                    CALENDAR_STATUS_META[status].badgeClass
+                    'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold',
+                    isSelected
+                      ? 'border-[#F0D99E]/50 bg-[#FFFFFF]/15 text-[#FFFFFF]'
+                      : CALENDAR_STATUS_META[status].badgeClass
                   )}
                 >
                   {CALENDAR_STATUS_META[status].labelAr}
@@ -365,17 +383,17 @@ export function InteractiveCalendar({
             return (
               <div
                 key={windowLabel}
-                className="flex items-center justify-between rounded-xl border border-[#F7F4ED]/10 bg-[#101010] px-4 py-3 text-xs"
+                className="flex items-center justify-between rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-4 py-3 text-xs"
               >
-                <div className="flex items-center gap-2.5 text-[#F7F4ED]">
-                  <Clock className="h-4 w-4 text-[#C6A15B]" />
-                  <span className="font-medium" dir="ltr">
+                <div className="flex items-center gap-2.5 text-[#08265C]">
+                  <Clock className="h-4 w-4 text-[#104A9C]" />
+                  <span className="font-bold" dir="ltr">
                     {windowLabel}
                   </span>
                 </div>
                 <span
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px]',
+                    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold',
                     CALENDAR_STATUS_META[status].badgeClass
                   )}
                 >
@@ -393,8 +411,8 @@ export function InteractiveCalendar({
         </div>
       )}
 
-      {/* دليل الحالات الخمس المعتمدة */}
-      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#F7F4ED]/10 pt-3 text-[11px] text-[#929292]">
+      {/* دليل ألوان حالات التوفر */}
+      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#EAF1FC] pt-3 text-[11px] font-medium text-[#718096]">
         {(
           ['AVAILABLE', 'PENDING', 'CONFIRMED', 'UNAVAILABLE', 'CANCELLED'] as const
         ).map((statusKey) => (

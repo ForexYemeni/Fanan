@@ -46,73 +46,79 @@ export default function LoginPage() {
   };
 
   return (
-    <LuxuryCard goldBorder className="w-full max-w-md p-7 sm:p-8 space-y-6">
-      <div className="space-y-2 text-center">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C6A15B]/40 bg-[#101010] text-[#C6A15B]">
-          <LockKeyhole className="h-5 w-5" />
-        </span>
-        <h1 className="font-display text-2xl font-bold text-[#F7F4ED]">
-          تسجيل الدخول إلى فنّان
-        </h1>
-        <p className="text-xs text-[#929292]">
-          ادخل إلى حسابك بصلاحياتك المعتمدة (عميل، فنان، مكتب فني، أو إدارة).
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        <LuxuryInput
-          label="البريد الإلكتروني أو رقم الهاتف"
-          type="text"
-          value={identifier}
-          onChange={(e) => setIdentifier(e.target.value)}
-          placeholder="name@domain.com أو 770000000"
-          error={errors.identifier}
-          autoComplete="username"
-        />
-
-        <div className="relative">
-          <LuxuryInput
-            label="كلمة المرور"
-            type={showPassword ? 'text' : 'password'}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
-            error={errors.password}
-            autoComplete="current-password"
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword((prev) => !prev)}
-            aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
-            className="absolute top-8 end-3 text-[#929292] hover:text-[#E2C98F]"
-          >
-            {showPassword ? (
-              <EyeOff className="h-4 w-4" />
-            ) : (
-              <Eye className="h-4 w-4" />
-            )}
-          </button>
+    <LuxuryCard goldBorder className="w-full max-w-md overflow-hidden">
+      {/* شريط ملكي علوي أزرق وذهبي */}
+      <div className="h-2 w-full bg-gradient-to-r from-[#08265C] via-[#D5AD59] to-[#104A9C]" />
+      <div className="p-6 sm:p-8 space-y-6">
+        <div className="space-y-2 text-center">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D5AD59]/45 bg-[#EAF1FC] text-[#08265C]">
+            <LockKeyhole className="h-5 w-5" />
+          </span>
+          <h1 className="font-display text-2xl font-extrabold text-[#08265C]">
+            تسجيل الدخول إلى فنّان
+          </h1>
+          <p className="text-xs text-[#718096]">
+            ادخل إلى حسابك بصلاحياتك المعتمدة (عميل، فنان، مكتب فني، أو إدارة).
+          </p>
         </div>
 
-        <LuxuryButton type="submit" variant="gold" className="w-full">
-          تسجيل الدخول الآمن
-        </LuxuryButton>
-      </form>
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          <LuxuryInput
+            label="البريد الإلكتروني أو رقم الهاتف"
+            type="text"
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            placeholder="name@domain.com أو 770000000"
+            error={errors.identifier}
+            autoComplete="username"
+          />
 
-      <div className="border-t border-[#F7F4ED]/10 pt-4 text-center space-y-3">
-        <p className="text-xs text-[#929292]">
-          ليس لديك حساب بعد؟{' '}
-          <Link
-            href="/register"
-            className="font-semibold text-[#E2C98F] hover:underline"
-          >
-            إنشاء حساب جديد
-          </Link>
-        </p>
-        <p className="inline-flex items-center gap-1.5 text-[11px] text-[#929292]">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#238B65]" />
-          جلسات محمية بتشفير خادمي ورقابة صلاحيات RBAC
-        </p>
+          <div className="relative">
+            <LuxuryInput
+              label="كلمة المرور"
+              type={showPassword ? 'text' : 'password'}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              error={errors.password}
+              autoComplete="current-password"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={
+                showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'
+              }
+              className="absolute top-8 end-3 flex h-8 w-8 items-center justify-center rounded-lg text-[#718096] hover:text-[#08265C]"
+            >
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+
+          <LuxuryButton type="submit" variant="navy" className="w-full" pill>
+            تسجيل الدخول الآمن
+          </LuxuryButton>
+        </form>
+
+        <div className="border-t border-[#EAF1FC] pt-4 text-center space-y-3">
+          <p className="text-xs text-[#718096]">
+            ليس لديك حساب بعد؟{' '}
+            <Link
+              href="/register"
+              className="font-bold text-[#104A9C] hover:underline"
+            >
+              إنشاء حساب جديد
+            </Link>
+          </p>
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#718096]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#168B68]" />
+            جلسات محمية بتشفير خادمي ورقابة صلاحيات RBAC
+          </p>
+        </div>
       </div>
     </LuxuryCard>
   );

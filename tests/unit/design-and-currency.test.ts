@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   BRAND,
   CALENDAR_STATUS_META,
-  ROYAL_COLORS,
+  FANAN_PALETTE,
   ROYAL_FONTS,
 } from '@/lib/constants/design-tokens';
 import { FOUNDATIONAL_CATEGORIES } from '@/lib/constants/categories';
@@ -22,20 +22,25 @@ import {
 import { loginFormSchema, registerFormSchema } from '@/lib/validators/auth';
 import { getMarketplaceHomeSnapshot } from '@/server/services/marketplace-preview.service';
 
-describe('PHASE 1 — الهوية البصرية، الأدوار، التصنيفات، والنظام المالي التأسيسي', () => {
-  it('يلتزم حرفياً بلوحة الألوان الملكية الثمانية والخطوط والشعار الرسمي', () => {
-    expect(ROYAL_COLORS).toEqual({
-      royalBlack: '#101010',
-      luxuryGold: '#C6A15B',
-      softGold: '#E2C98F',
-      ivory: '#F7F4ED',
-      darkSurface: '#191919',
-      mutedGray: '#929292',
-      successGreen: '#238B65',
-      dangerRed: '#B94747',
+describe('هوية FANAN الملكية الجديدة (الأزرق الملكي + الأبيض + الذهبي) والأساس المالي', () => {
+  it('يطبق نظام الألوان الموحد الجديد (12 لوناً معتمداً) والخطوط والشعار الرسمي', () => {
+    expect(FANAN_PALETTE).toEqual({
+      primaryNavy: '#08265C',
+      royalBlue: '#104A9C',
+      deepBlue: '#061B42',
+      lightBlue: '#EAF1FC',
+      pureWhite: '#FFFFFF',
+      softWhite: '#F7F9FD',
+      luxuryGold: '#D5AD59',
+      lightGold: '#F0D99E',
+      textDark: '#14213D',
+      textMuted: '#718096',
+      success: '#168B68',
+      danger: '#D84A55',
     });
     expect(ROYAL_FONTS.body).toBe('IBM Plex Sans Arabic');
     expect(ROYAL_FONTS.display).toBe('Cairo');
+    expect(BRAND.subtitleAr).toBe('منصة الحجوزات الفنية المتكاملة');
     expect(BRAND.sloganAr).toBe('كل الفن الذي تبحث عنه... في مكان واحد.');
   });
 
@@ -95,7 +100,6 @@ describe('PHASE 1 — الهوية البصرية، الأدوار، التصن�
   it('يحسب عمولة المنصة الافتراضية (10%) والمخصصة لكل فنان أو مكتب بدقة محاسبية', () => {
     expect(DEFAULT_PLATFORM_COMMISSION_PERCENT).toBe(10);
 
-    // المثال الرسمي في المواصفات: قيمة الحجز 300، عمولة 10% -> عمولة 30 ومستحق 270
     const example = calculateBookingFinancials({
       grossAmount: 300,
       currencyCode: 'USD',
@@ -105,7 +109,6 @@ describe('PHASE 1 — الهوية البصرية، الأدوار، التصن�
     expect(example.platformCommissionAmount).toBe(30);
     expect(example.netPayableToProvider).toBe(270);
 
-    // تخصيص العمولة لفنان محدد يتجاوز عمولة المكتب والمنصة
     const customArtist = calculateBookingFinancials({
       grossAmount: 500000,
       currencyCode: 'YER',

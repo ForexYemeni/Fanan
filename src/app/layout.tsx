@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND.fullTitle}`,
   },
   description:
-    'منصة FANAN | فنّان — السوق التجاري الفاخر لحجز الفنانين والمواهب والمكاتب الفنية وتنظيم المناسبات بتقويم مانع للتعارض واتفاقيات موثّقة.',
+    'منصة FANAN | فنّان — منصة الحجوزات الفنية المتكاملة لحجز الفنانين والمواهب والمكاتب الفنية وتنظيم المناسبات بتقويم ذكي واتفاقيات موثّقة.',
 };
 
 export default function RootLayout({
@@ -27,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl">
-      <body className="bg-[#101010] text-[#F7F4ED] font-sans antialiased">
+    <html lang="ar" dir="rtl" data-scroll-behavior="smooth">
+      <body className="bg-[#F7F9FD] text-[#14213D] font-sans antialiased">
         <LanguageProvider initialLocale="ar">
           <ToastProvider>{children}</ToastProvider>
         </LanguageProvider>

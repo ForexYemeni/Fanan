@@ -3,28 +3,35 @@
 @tailwind utilities;
 
 :root {
-  --royal-black: #101010;
-  --luxury-gold: #C6A15B;
-  --soft-gold: #E2C98F;
-  --ivory: #F7F4ED;
-  --dark-surface: #191919;
-  --muted-gray: #929292;
-  --success-green: #238B65;
-  --danger-red: #B94747;
+  --primary-navy: #08265C;
+  --royal-blue: #104A9C;
+  --deep-blue: #061B42;
+  --light-blue: #EAF1FC;
+  --pure-white: #FFFFFF;
+  --soft-white: #F7F9FD;
+  --luxury-gold: #D5AD59;
+  --light-gold: #F0D99E;
+  --text-dark: #14213D;
+  --text-muted: #718096;
+  --success: #168B68;
+  --danger: #D84A55;
 }
 
 @layer base {
   html {
-    background-color: #101010;
-    color: #F7F4ED;
+    background-color: #F7F9FD;
+    color: #14213D;
     font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background-color: #101010;
-    color: #F7F4ED;
+    background-color: #F7F9FD;
+    color: #14213D;
     min-height: 100vh;
+    max-width: 100vw;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -32,30 +39,31 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    color: #08265C;
   }
 
   ::selection {
-    background-color: rgba(198, 161, 91, 0.35);
-    color: #F7F4ED;
+    background-color: rgba(16, 74, 156, 0.16);
+    color: #08265C;
   }
 }
 
-/* شريط تمرير ملكي ناعم */
+/* شريط تمرير ناعم متناسق مع الهوية الزرقاء والبيضاء */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #101010;
+  background: #F7F9FD;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a251c;
+  background: #CBD8EE;
   border-radius: 9999px;
-  border: 1px solid rgba(198, 161, 91, 0.25);
+  border: 2px solid #F7F9FD;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C6A15B;
+  background: #104A9C;
 }

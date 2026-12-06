@@ -46,14 +46,14 @@ export default function BookingWizardPreviewPage() {
   const selectedCityObj = YEMEN_AND_REGIONAL_CITIES.find((c) => c.slug === city);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 space-y-8">
       <SectionHeading
         eyebrow="نظام الحجز المتكامل"
         title="معالج طلب الحجز الاحترافي (8 خطوات)"
         description="تجهيز كامل لرحلة الحجز مع التحقق من التوفر والتوقيت والموقع؛ يُربط الإرسال الفعلي بقاعدة البيانات والجلسات المحمية في المراحل 2–4."
       />
 
-      {/* شريط الخطوات الثماني */}
+      {/* شريط الخطوات الثماني المتجاوب مع الهاتف */}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
         {WIZARD_STEPS.map((item) => {
           const isCurrent = step === item.num;
@@ -64,18 +64,27 @@ export default function BookingWizardPreviewPage() {
               type="button"
               onClick={() => setStep(item.num)}
               className={cn(
-                'flex flex-col items-start rounded-xl border p-3 text-start transition',
+                'flex flex-col items-start rounded-xl border p-3 text-start transition shadow-xs',
                 isCurrent
-                  ? 'border-[#C6A15B] bg-[#C6A15B]/15 text-[#F7F4ED]'
+                  ? 'border-[#08265C] bg-[#08265C] text-[#FFFFFF]'
                   : isDone
-                  ? 'border-[#238B65]/45 bg-[#191919] text-[#F7F4ED]'
-                  : 'border-[#F7F4ED]/10 bg-[#191919] text-[#929292]'
+                  ? 'border-[#168B68]/40 bg-[#FFFFFF] text-[#08265C]'
+                  : 'border-[#EAF1FC] bg-[#FFFFFF] text-[#718096] hover:border-[#104A9C]/35'
               )}
             >
-              <span className="text-[11px] font-bold text-[#C6A15B]">
+              <span
+                className={cn(
+                  'text-[11px] font-bold',
+                  isCurrent
+                    ? 'text-[#F0D99E]'
+                    : isDone
+                    ? 'text-[#168B68]'
+                    : 'text-[#104A9C]'
+                )}
+              >
                 خطوة 0{item.num}
               </span>
-              <span className="mt-1 text-xs font-medium leading-snug">
+              <span className="mt-1 text-xs font-bold leading-snug">
                 {item.label}
               </span>
             </button>
@@ -83,21 +92,21 @@ export default function BookingWizardPreviewPage() {
         })}
       </div>
 
-      {/* محتوى الخطوة النشطة */}
-      <LuxuryCard goldBorder className="p-6 sm:p-8 space-y-6">
+      {/* بطاقة محتوى الخطوة */}
+      <LuxuryCard goldBorder className="p-5 sm:p-8 space-y-6">
         {step === 1 && (
           <div className="space-y-4">
-            <h3 className="font-display text-xl font-bold text-[#F7F4ED]">
+            <h3 className="font-display text-xl font-extrabold text-[#08265C]">
               الخطوة الأولى: اختيار الفنان الموثّق
             </h3>
-            <p className="text-sm text-[#929292]">
+            <p className="text-sm text-[#718096]">
               يتم تحديد الفنان المراد حجزه من دليل الفنانين الموثّقين. لا توجد ملفات وهمية مدرجة حالياً قبل ربط قاعدة البيانات.
             </p>
-            <div className="rounded-xl border border-dashed border-[#C6A15B]/35 bg-[#101010] p-5 text-xs text-[#929292] flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] p-5 text-xs text-[#718096] flex flex-wrap items-center justify-between gap-3">
               <span>بإمكانك استعراض خطوات المعالج الثماني الآن أو الانتقال لدليل الفنانين.</span>
               <Link
                 href="/artists"
-                className="rounded-lg border border-[#C6A15B]/55 px-3.5 py-2 font-semibold text-[#E2C98F]"
+                className="inline-flex min-h-[38px] items-center rounded-full bg-[#08265C] px-4 font-bold text-[#FFFFFF]"
               >
                 فتح دليل الفنانين
               </Link>
@@ -107,7 +116,7 @@ export default function BookingWizardPreviewPage() {
 
         {step === 2 && (
           <div className="space-y-4">
-            <h3 className="font-display text-xl font-bold text-[#F7F4ED]">
+            <h3 className="font-display text-xl font-extrabold text-[#08265C]">
               الخطوة الثانية: اختيار نوع المناسبة
             </h3>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -119,20 +128,20 @@ export default function BookingWizardPreviewPage() {
                   className={cn(
                     'flex items-center justify-between rounded-xl border p-4 text-start transition',
                     eventType === ev.slug
-                      ? 'border-[#C6A15B] bg-[#C6A15B]/15'
-                      : 'border-[#F7F4ED]/10 bg-[#101010] hover:border-[#C6A15B]/40'
+                      ? 'border-[#08265C] bg-[#EAF1FC]/75 ring-1 ring-[#08265C]'
+                      : 'border-[#EAF1FC] bg-[#F7F9FD] hover:border-[#104A9C]/40'
                   )}
                 >
                   <div>
-                    <p className="font-display text-sm font-bold text-[#F7F4ED]">
+                    <p className="font-display text-sm font-extrabold text-[#08265C]">
                       {ev.nameAr}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#929292]">
+                    <p className="mt-0.5 text-xs text-[#718096]">
                       المدة المعتادة: {ev.typicalHours} ساعات
                     </p>
                   </div>
                   {eventType === ev.slug && (
-                    <CheckCircle2 className="h-5 w-5 text-[#C6A15B]" />
+                    <CheckCircle2 className="h-5 w-5 text-[#08265C]" />
                   )}
                 </button>
               ))}
@@ -142,7 +151,7 @@ export default function BookingWizardPreviewPage() {
 
         {step === 3 && (
           <div className="space-y-4">
-            <h3 className="font-display text-xl font-bold text-[#F7F4ED]">
+            <h3 className="font-display text-xl font-extrabold text-[#08265C]">
               الخطوة الثالثة: اختيار التاريخ من التقويم التفاعلي
             </h3>
             <InteractiveCalendar
@@ -154,12 +163,15 @@ export default function BookingWizardPreviewPage() {
 
         {step === 4 && (
           <div className="space-y-4">
-            <h3 className="font-display text-xl font-bold text-[#F7F4ED]">
+            <h3 className="font-display text-xl font-extrabold text-[#08265C]">
               الخطوة الرابعة: اختيار وقت البداية والنهاية
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="wiz-start" className="mb-1.5 block text-xs text-[#E2C98F]">
+                <label
+                  htmlFor="wiz-start"
+                  className="mb-1.5 block text-xs font-bold text-[#14213D]"
+                >
                   وقت بداية العرض
                 </label>
                 <input
@@ -167,11 +179,14 @@ export default function BookingWizardPreviewPage() {
                   type="time"
                   value={startTime}
                   onChange={(e) => setStartTime(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-[#F7F4ED]/12 bg-[#101010] px-3.5 text-sm text-[#F7F4ED]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-3.5 text-sm text-[#14213D]"
                 />
               </div>
               <div>
-                <label htmlFor="wiz-end" className="mb-1.5 block text-xs text-[#E2C98F]">
+                <label
+                  htmlFor="wiz-end"
+                  className="mb-1.5 block text-xs font-bold text-[#14213D]"
+                >
                   وقت نهاية العرض
                 </label>
                 <input
@@ -179,12 +194,12 @@ export default function BookingWizardPreviewPage() {
                   type="time"
                   value={endTime}
                   onChange={(e) => setEndTime(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-[#F7F4ED]/12 bg-[#101010] px-3.5 text-sm text-[#F7F4ED]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-3.5 text-sm text-[#14213D]"
                 />
               </div>
             </div>
-            <p className="inline-flex items-center gap-1.5 text-xs text-[#929292]">
-              <Clock className="h-4 w-4 text-[#C6A15B]" />
+            <p className="inline-flex items-center gap-1.5 text-xs text-[#718096]">
+              <Clock className="h-4 w-4 text-[#104A9C]" />
               يتم التحقق تلقائياً من عدم تداخل الفترة الزمنية مع أي حجز مؤكد أو مبدئي آخر للفنان.
             </p>
           </div>
@@ -192,19 +207,22 @@ export default function BookingWizardPreviewPage() {
 
         {step === 5 && (
           <div className="space-y-4">
-            <h3 className="font-display text-xl font-bold text-[#F7F4ED]">
+            <h3 className="font-display text-xl font-extrabold text-[#08265C]">
               الخطوة الخامسة: اختيار المدينة والموقع
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="wiz-city" className="mb-1.5 block text-xs text-[#E2C98F]">
+                <label
+                  htmlFor="wiz-city"
+                  className="mb-1.5 block text-xs font-bold text-[#14213D]"
+                >
                   المدينة
                 </label>
                 <select
                   id="wiz-city"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-[#F7F4ED]/12 bg-[#101010] px-3.5 text-sm text-[#F7F4ED]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-3.5 text-sm text-[#14213D]"
                 >
                   {YEMEN_AND_REGIONAL_CITIES.map((c) => (
                     <option key={c.slug} value={c.slug}>
@@ -214,7 +232,10 @@ export default function BookingWizardPreviewPage() {
                 </select>
               </div>
               <div>
-                <label htmlFor="wiz-address" className="mb-1.5 block text-xs text-[#E2C98F]">
+                <label
+                  htmlFor="wiz-address"
+                  className="mb-1.5 block text-xs font-bold text-[#14213D]"
+                >
                   اسم القاعة أو العنوان التفصيلي
                 </label>
                 <input
@@ -223,12 +244,15 @@ export default function BookingWizardPreviewPage() {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="مثال: قاعة المؤتمرات الكبرى - حدة"
-                  className="h-11 w-full rounded-xl border border-[#F7F4ED]/12 bg-[#101010] px-3.5 text-sm text-[#F7F4ED]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-3.5 text-sm text-[#14213D]"
                 />
               </div>
             </div>
             <div>
-              <label htmlFor="wiz-maps" className="mb-1.5 block text-xs text-[#E2C98F]">
+              <label
+                htmlFor="wiz-maps"
+                className="mb-1.5 block text-xs font-bold text-[#14213D]"
+              >
                 رابط موقع Google Maps
               </label>
               <div className="relative">
@@ -239,9 +263,9 @@ export default function BookingWizardPreviewPage() {
                   value={mapsUrl}
                   onChange={(e) => setMapsUrl(e.target.value)}
                   placeholder="https://maps.google.com/..."
-                  className="h-11 w-full rounded-xl border border-[#F7F4ED]/12 bg-[#101010] px-3.5 text-sm text-[#F7F4ED]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-3.5 text-sm text-[#14213D]"
                 />
-                <MapPin className="pointer-events-none absolute top-3.5 end-3.5 h-4 w-4 text-[#C6A15B]" />
+                <MapPin className="pointer-events-none absolute top-3.5 end-3.5 h-4 w-4 text-[#104A9C]" />
               </div>
             </div>
           </div>
@@ -249,12 +273,15 @@ export default function BookingWizardPreviewPage() {
 
         {step === 6 && (
           <div className="space-y-4">
-            <h3 className="font-display text-xl font-bold text-[#F7F4ED]">
+            <h3 className="font-display text-xl font-extrabold text-[#08265C]">
               الخطوة السادسة: تفاصيل المناسبة والخدمات الإضافية
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="wiz-guests" className="mb-1.5 block text-xs text-[#E2C98F]">
+                <label
+                  htmlFor="wiz-guests"
+                  className="mb-1.5 block text-xs font-bold text-[#14213D]"
+                >
                   عدد الحضور التقريبي
                 </label>
                 <input
@@ -263,15 +290,18 @@ export default function BookingWizardPreviewPage() {
                   min={1}
                   value={guestCount}
                   onChange={(e) => setGuestCount(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-[#F7F4ED]/12 bg-[#101010] px-3.5 text-sm text-[#F7F4ED]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-3.5 text-sm text-[#14213D]"
                 />
               </div>
-              <div className="rounded-xl border border-[#F7F4ED]/10 bg-[#101010] p-3.5 text-xs text-[#929292]">
+              <div className="rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] p-3.5 text-xs text-[#718096]">
                 تظهر هنا قائمة الخدمات الإضافية المسعّرة الخاصة بالفنان المختار (مثل هندسة الصوت، الإضاءة، أو عازفين مرافقين).
               </div>
             </div>
             <div>
-              <label htmlFor="wiz-notes" className="mb-1.5 block text-xs text-[#E2C98F]">
+              <label
+                htmlFor="wiz-notes"
+                className="mb-1.5 block text-xs font-bold text-[#14213D]"
+              >
                 ملاحظات وتفاصيل إضافية للفنان أو المكتب
               </label>
               <textarea
@@ -280,7 +310,7 @@ export default function BookingWizardPreviewPage() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="أضف أي متطلبات فنية خاصة بالمناسبة..."
-                className="w-full rounded-xl border border-[#F7F4ED]/12 bg-[#101010] p-3.5 text-sm text-[#F7F4ED]"
+                className="w-full rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] p-3.5 text-sm text-[#14213D]"
               />
             </div>
           </div>
@@ -288,35 +318,35 @@ export default function BookingWizardPreviewPage() {
 
         {step === 7 && (
           <div className="space-y-4">
-            <h3 className="font-display text-xl font-bold text-[#F7F4ED]">
+            <h3 className="font-display text-xl font-extrabold text-[#08265C]">
               الخطوة السابعة: مراجعة تفاصيل الطلب
             </h3>
-            <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#F7F4ED]/10 bg-[#101010] p-5 text-xs sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] p-5 text-xs sm:grid-cols-2">
               <div>
-                <span className="text-[#929292]">نوع المناسبة:</span>{' '}
-                <strong className="text-[#F7F4ED]">{selectedEventObj?.nameAr}</strong>
+                <span className="text-[#718096]">نوع المناسبة:</span>{' '}
+                <strong className="text-[#08265C]">{selectedEventObj?.nameAr}</strong>
               </div>
               <div>
-                <span className="text-[#929292]">التاريخ المختار:</span>{' '}
-                <strong className="text-[#E2C98F]">{eventDate || 'لم يُحدد بعد'}</strong>
+                <span className="text-[#718096]">التاريخ المختار:</span>{' '}
+                <strong className="text-[#104A9C]">{eventDate || 'لم يُحدد بعد'}</strong>
               </div>
               <div>
-                <span className="text-[#929292]">الفترة الزمنية:</span>{' '}
-                <strong className="text-[#F7F4ED]" dir="ltr">
+                <span className="text-[#718096]">الفترة الزمنية:</span>{' '}
+                <strong className="text-[#08265C]" dir="ltr">
                   {startTime} - {endTime}
                 </strong>
               </div>
               <div>
-                <span className="text-[#929292]">المدينة:</span>{' '}
-                <strong className="text-[#F7F4ED]">{selectedCityObj?.nameAr}</strong>
+                <span className="text-[#718096]">المدينة:</span>{' '}
+                <strong className="text-[#08265C]">{selectedCityObj?.nameAr}</strong>
               </div>
               <div>
-                <span className="text-[#929292]">العنوان:</span>{' '}
-                <strong className="text-[#F7F4ED]">{address || '—'}</strong>
+                <span className="text-[#718096]">العنوان:</span>{' '}
+                <strong className="text-[#08265C]">{address || '—'}</strong>
               </div>
               <div>
-                <span className="text-[#929292]">عدد الحضور التقريبي:</span>{' '}
-                <strong className="text-[#F7F4ED]">{guestCount}</strong>
+                <span className="text-[#718096]">عدد الحضور التقريبي:</span>{' '}
+                <strong className="text-[#08265C]">{guestCount}</strong>
               </div>
             </div>
           </div>
@@ -324,22 +354,23 @@ export default function BookingWizardPreviewPage() {
 
         {step === 8 && (
           <div className="space-y-4">
-            <h3 className="font-display text-xl font-bold text-[#F7F4ED]">
+            <h3 className="font-display text-xl font-extrabold text-[#08265C]">
               الخطوة الثامنة: إرسال طلب الحجز وتفعيل المهلة المبدئية
             </h3>
-            <div className="flex items-start gap-3 rounded-xl border border-[#C6A15B]/40 bg-[#101010] p-4 text-xs leading-relaxed text-[#F7F4ED]">
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#C6A15B]" />
+            <div className="flex items-start gap-3 rounded-xl border border-[#104A9C]/25 bg-[#EAF1FC]/60 p-4 text-xs leading-relaxed text-[#14213D]">
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#08265C]" />
               <div>
-                <p className="font-semibold text-[#E2C98F]">
+                <p className="font-bold text-[#08265C]">
                   حالة المرحلة الحالية (PHASE 1 — التصميم والهيكلة الأساسية)
                 </p>
-                <p className="mt-1 text-[#929292]">
+                <p className="mt-1 text-[#718096]">
                   سيتم تفعيل الحفظ الفعلي في قاعدة بيانات PostgreSQL وإنشاء الحجز المبدئي المحمي بـ `EXCLUDE USING gist` في المراحل (PHASE 2 – PHASE 4) فور تسجيل دخول العميل واختيار فنان موثّق.
                 </p>
               </div>
             </div>
             <LuxuryButton
               variant="gold"
+              pill
               leftIcon={<Sparkles className="h-4 w-4" />}
               onClick={() =>
                 notify({
@@ -356,7 +387,7 @@ export default function BookingWizardPreviewPage() {
         )}
 
         {/* أزرار التنقل بين الخطوات */}
-        <div className="flex items-center justify-between border-t border-[#F7F4ED]/10 pt-5">
+        <div className="flex items-center justify-between border-t border-[#EAF1FC] pt-5">
           <LuxuryButton
             variant="surface"
             size="sm"
@@ -367,12 +398,12 @@ export default function BookingWizardPreviewPage() {
             الخطوة السابقة
           </LuxuryButton>
 
-          <span className="text-xs text-[#929292]">
+          <span className="text-xs font-bold text-[#718096]">
             الخطوة {step} من {WIZARD_STEPS.length}
           </span>
 
           <LuxuryButton
-            variant="outline-gold"
+            variant="navy"
             size="sm"
             disabled={step === WIZARD_STEPS.length}
             rightIcon={<ChevronLeft className="h-4 w-4" />}

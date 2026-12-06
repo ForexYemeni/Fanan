@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import {
   AlertTriangle,
   BadgeCheck,
+  BarChart3,
   Building2,
   Calculator,
   CheckCircle2,
@@ -12,6 +13,8 @@ import {
   Layers,
   Lock,
   Percent,
+  Receipt,
+  Settings,
   Users,
   Wallet,
   XCircle,
@@ -36,8 +39,10 @@ const ADMIN_TABS: PortalNavItem[] = [
   { id: 'artists', label: 'إدارة وتوثيق الفنانين' },
   { id: 'offices', label: 'إدارة المكاتب والموظفين' },
   { id: 'categories', label: 'إدارة التصنيفات الفنية', badge: '10' },
+  { id: 'receipts', label: 'مراجعة سندات التحويل' },
+  { id: 'reports', label: 'التقارير والإحصائيات' },
   { id: 'users', label: 'المستخدمون وسجل التدقيق' },
-  { id: 'disputes', label: 'الشكاوى ومراجعة السندات' },
+  { id: 'disputes', label: 'الشكاوى والنزاعات' },
 ];
 
 export default function SuperAdminPortalPage() {
@@ -98,22 +103,21 @@ export default function SuperAdminPortalPage() {
       activeTab={activeTab}
       onSelectTab={setActiveTab}
     >
-      {/* شريط حالة الحماية والمرحلة */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#C6A15B]/35 bg-[#191919] px-4 py-3 text-xs">
-        <div className="flex items-center gap-2 text-[#E2C98F]">
-          <Lock className="h-4 w-4 text-[#C6A15B]" />
+      {/* شريط حالة الحماية والعملة النشطة بالهوية الزرقاء والبيضاء */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-royal border border-[#EAF1FC] bg-[#FFFFFF] px-4 py-3.5 text-xs shadow-card">
+        <div className="flex items-center gap-2 font-semibold text-[#08265C]">
+          <Lock className="h-4 w-4 shrink-0 text-[#104A9C]" />
           <span>
-            هيكل لوحة الإدارة (PHASE 1) — تُقفل هذه البوابة بصلاحية `SUPER_ADMIN` على الخادم وقاعدة البيانات في المرحلة الثانية.
+            بوابة الإدارة العليا — محمية بنظام صلاحيات `SUPER_ADMIN` على الخادم وقاعدة البيانات.
           </span>
         </div>
-        <span className="rounded-lg bg-[#101010] px-2.5 py-1 text-[#238B65] font-medium">
+        <span className="rounded-full border border-[#168B68]/30 bg-[#168B68]/10 px-3 py-1 text-xs font-bold text-[#168B68]">
           العملة الافتراضية النشطة: {defaultCurrencyObj.nameAr} ({defaultCurrencyObj.code})
         </span>
       </div>
 
       {activeTab === 'overview' && (
         <div className="space-y-6">
-          {/* المؤشرات الـ 11 الإلزامية بقيم حقيقية صفرية قبل تسجيل البيانات */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <StatCard
               label="إجمالي المستخدمين"
@@ -164,12 +168,14 @@ export default function SuperAdminPortalPage() {
               label="إجمالي قيمة الحجوزات"
               value={formatMoney(0, defaultCurrencyObj.code)}
               hint="إجمالي العقود المعتمدة"
+              accent="gold"
               icon={<Wallet className="h-5 w-5" />}
             />
             <StatCard
               label={`عمولات المنصة (افتراضي ${defaultCommission}%)`}
               value={formatMoney(0, defaultCurrencyObj.code)}
               hint="قابلة للتخصيص لكل فنان أو مكتب"
+              accent="gold"
               icon={<Percent className="h-5 w-5" />}
             />
             <StatCard
@@ -191,50 +197,57 @@ export default function SuperAdminPortalPage() {
 
       {activeTab === 'currencies' && (
         <div className="space-y-6">
-          <LuxuryCard goldBorder className="p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F7F4ED]/10 pb-4">
-              <div>
-                <h2 className="font-display text-xl font-bold text-[#F7F4ED]">
-                  إعدادات التحكم بأنواع العملات
-                </h2>
-                <p className="mt-1 text-xs text-[#929292]">
-                  العملة الافتراضية المعتمدة هي الريال اليمني (`{DEFAULT_CURRENCY_CODE}`)، مع إمكانية تفعيل أو تعطيل العملات الإضافية وتحديد العملة الرئيسية للمنصة.
-                </p>
+          <LuxuryCard goldBorder className="p-5 sm:p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAF1FC] pb-4">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF1FC] text-[#08265C]">
+                  <Settings className="h-5 w-5" />
+                </span>
+                <div>
+                  <h2 className="font-display text-xl font-extrabold text-[#08265C]">
+                    إعدادات التحكم بأنواع العملات
+                  </h2>
+                  <p className="mt-0.5 text-xs text-[#718096]">
+                    العملة الافتراضية المعتمدة هي الريال اليمني (`{DEFAULT_CURRENCY_CODE}`)، مع إمكانية تفعيل أو تعطيل العملات الإضافية وتحديد العملة الرئيسية للمنصة.
+                  </p>
+                </div>
               </div>
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-start text-xs">
+              <table className="w-full min-w-[540px] text-start text-xs">
                 <thead>
-                  <tr className="border-b border-[#F7F4ED]/10 text-[#929292]">
-                    <th className="py-3 text-start font-medium">رمز العملة</th>
-                    <th className="py-3 text-start font-medium">الاسم بالعربية</th>
-                    <th className="py-3 text-start font-medium">الرمز المختصر</th>
-                    <th className="py-3 text-start font-medium">الخانات العشرية</th>
-                    <th className="py-3 text-start font-medium">الحالة</th>
-                    <th className="py-3 text-start font-medium">الإجراءات</th>
+                  <tr className="border-b border-[#EAF1FC] text-[#718096]">
+                    <th className="py-3 text-start font-bold">رمز العملة</th>
+                    <th className="py-3 text-start font-bold">الاسم بالعربية</th>
+                    <th className="py-3 text-start font-bold">الرمز المختصر</th>
+                    <th className="py-3 text-start font-bold">الخانات العشرية</th>
+                    <th className="py-3 text-start font-bold">الحالة</th>
+                    <th className="py-3 text-start font-bold">الإجراءات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F7F4ED]/8">
+                <tbody className="divide-y divide-[#EAF1FC]">
                   {currencies.map((cur) => (
-                    <tr key={cur.code}>
-                      <td className="py-3.5 font-bold text-[#E2C98F]">
+                    <tr key={cur.code} className="hover:bg-[#F7F9FD]">
+                      <td className="py-3.5 font-extrabold text-[#08265C]">
                         {cur.code}
                       </td>
-                      <td className="py-3.5 text-[#F7F4ED]">{cur.nameAr}</td>
-                      <td className="py-3.5 text-[#929292]">{cur.symbolAr}</td>
-                      <td className="py-3.5 text-[#929292]">{cur.decimals}</td>
+                      <td className="py-3.5 font-semibold text-[#14213D]">
+                        {cur.nameAr}
+                      </td>
+                      <td className="py-3.5 text-[#718096]">{cur.symbolAr}</td>
+                      <td className="py-3.5 text-[#718096]">{cur.decimals}</td>
                       <td className="py-3.5">
                         {cur.isDefault ? (
-                          <span className="rounded-full border border-[#C6A15B]/50 bg-[#C6A15B]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#E2C98F]">
+                          <span className="rounded-full border border-[#D5AD59] bg-[#F0D99E]/35 px-2.5 py-0.5 text-[11px] font-bold text-[#08265C]">
                             افتراضية نشطة
                           </span>
                         ) : cur.isActive ? (
-                          <span className="rounded-full border border-[#238B65]/50 bg-[#238B65]/15 px-2.5 py-0.5 text-[11px] text-[#F7F4ED]">
+                          <span className="rounded-full border border-[#168B68]/35 bg-[#168B68]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#168B68]">
                             مفعّلة
                           </span>
                         ) : (
-                          <span className="rounded-full border border-[#929292]/40 bg-[#101010] px-2.5 py-0.5 text-[11px] text-[#929292]">
+                          <span className="rounded-full border border-[#EAF1FC] bg-[#F7F9FD] px-2.5 py-0.5 text-[11px] text-[#718096]">
                             معطّلة
                           </span>
                         )}
@@ -245,7 +258,7 @@ export default function SuperAdminPortalPage() {
                             <button
                               type="button"
                               onClick={() => setAsDefaultCurrency(cur.code)}
-                              className="rounded-lg border border-[#C6A15B]/45 px-2.5 py-1 text-[11px] text-[#E2C98F] hover:bg-[#C6A15B]/15"
+                              className="rounded-lg border border-[#104A9C]/30 bg-[#EAF1FC]/60 px-2.5 py-1 text-[11px] font-bold text-[#08265C] hover:bg-[#EAF1FC]"
                             >
                               تعيين كافتراضية
                             </button>
@@ -254,7 +267,7 @@ export default function SuperAdminPortalPage() {
                             <button
                               type="button"
                               onClick={() => toggleCurrencyActive(cur.code)}
-                              className="rounded-lg border border-[#F7F4ED]/15 px-2.5 py-1 text-[11px] text-[#F7F4ED] hover:border-[#C6A15B]/45"
+                              className="rounded-lg border border-[#EAF1FC] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-semibold text-[#14213D] hover:border-[#104A9C]/40"
                             >
                               {cur.isActive ? 'تعطيل' : 'تفعيل'}
                             </button>
@@ -268,15 +281,17 @@ export default function SuperAdminPortalPage() {
             </div>
           </LuxuryCard>
 
-          {/* محاكي ومحرك احتساب العمولة (10% افتراضية + تخصيص لكل فنان) */}
-          <LuxuryCard className="p-6 space-y-5">
-            <div className="flex items-center gap-2.5 border-b border-[#F7F4ED]/10 pb-4">
-              <Calculator className="h-5 w-5 text-[#C6A15B]" />
+          {/* محرك احتساب العمولة (10% افتراضية + تخصيص لكل فنان) */}
+          <LuxuryCard className="p-5 sm:p-6 space-y-5">
+            <div className="flex items-center gap-2.5 border-b border-[#EAF1FC] pb-4">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0D99E]/35 text-[#08265C]">
+                <Calculator className="h-5 w-5" />
+              </span>
               <div>
-                <h3 className="font-display text-lg font-bold text-[#F7F4ED]">
+                <h3 className="font-display text-lg font-extrabold text-[#08265C]">
                   ضبط عمولة المنصة والتخصيص لكل فنان
                 </h3>
-                <p className="text-xs text-[#929292]">
+                <p className="text-xs text-[#718096]">
                   تُحفظ نسبة العمولة المطبقة وقت إنشاء الاتفاقية تلقائياً حتى لا تتغير بأثر رجعي.
                 </p>
               </div>
@@ -286,7 +301,7 @@ export default function SuperAdminPortalPage() {
               <div>
                 <label
                   htmlFor="adm-default-comm"
-                  className="mb-1.5 block text-xs text-[#E2C98F]"
+                  className="mb-1.5 block text-xs font-bold text-[#14213D]"
                 >
                   النسبة الافتراضية للمنصة (%)
                 </label>
@@ -302,14 +317,14 @@ export default function SuperAdminPortalPage() {
                       Math.min(100, Math.max(0, Number(e.target.value) || 0))
                     )
                   }
-                  className="h-11 w-full rounded-xl border border-[#F7F4ED]/12 bg-[#101010] px-3.5 text-sm text-[#F7F4ED]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-3.5 text-sm font-semibold text-[#08265C]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="adm-artist-comm"
-                  className="mb-1.5 block text-xs text-[#E2C98F]"
+                  className="mb-1.5 block text-xs font-bold text-[#14213D]"
                 >
                   نسبة مخصصة لفنان محدد (اختياري %)
                 </label>
@@ -322,14 +337,14 @@ export default function SuperAdminPortalPage() {
                   placeholder="اتركه فارغاً لتطبيق النسبة الافتراضية"
                   value={artistCustomCommission}
                   onChange={(e) => setArtistCustomCommission(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-[#F7F4ED]/12 bg-[#101010] px-3.5 text-sm text-[#F7F4ED]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-3.5 text-sm font-semibold text-[#08265C]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="adm-sample-amount"
-                  className="mb-1.5 block text-xs text-[#E2C98F]"
+                  className="mb-1.5 block text-xs font-bold text-[#14213D]"
                 >
                   قيمة الحجز لاختبار الاحتساب ({defaultCurrencyObj.code})
                 </label>
@@ -339,15 +354,15 @@ export default function SuperAdminPortalPage() {
                   min={0}
                   value={sampleAmount}
                   onChange={(e) => setSampleAmount(Number(e.target.value) || 0)}
-                  className="h-11 w-full rounded-xl border border-[#F7F4ED]/12 bg-[#101010] px-3.5 text-sm text-[#F7F4ED]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] px-3.5 text-sm font-semibold text-[#08265C]"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#C6A15B]/30 bg-[#101010] p-4 sm:grid-cols-3 text-xs">
+            <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] p-4 sm:grid-cols-3 text-xs">
               <div>
-                <span className="text-[#929292]">النسبة المطبقة فعلياً</span>
-                <p className="mt-1 font-display text-lg font-bold text-[#E2C98F]">
+                <span className="text-[#718096]">النسبة المطبقة فعلياً</span>
+                <p className="mt-1 font-display text-lg font-extrabold text-[#08265C]">
                   {breakdown.appliedCommissionPercent}% (
                   {breakdown.commissionSource === 'ARTIST_CUSTOM'
                     ? 'مخصصة للفنان'
@@ -356,8 +371,8 @@ export default function SuperAdminPortalPage() {
                 </p>
               </div>
               <div>
-                <span className="text-[#929292]">عمولة المنصة</span>
-                <p className="mt-1 font-display text-lg font-bold text-[#C6A15B]">
+                <span className="text-[#718096]">عمولة المنصة</span>
+                <p className="mt-1 font-display text-lg font-extrabold text-[#104A9C]">
                   {formatMoney(
                     breakdown.platformCommissionAmount,
                     defaultCurrencyObj.code,
@@ -367,8 +382,8 @@ export default function SuperAdminPortalPage() {
                 </p>
               </div>
               <div>
-                <span className="text-[#929292]">صافي مستحق الفنان / المكتب</span>
-                <p className="mt-1 font-display text-lg font-bold text-[#238B65]">
+                <span className="text-[#718096]">صافي مستحق الفنان / المكتب</span>
+                <p className="mt-1 font-display text-lg font-extrabold text-[#168B68]">
                   {formatMoney(
                     breakdown.netPayableToProvider,
                     defaultCurrencyObj.code,
@@ -383,37 +398,53 @@ export default function SuperAdminPortalPage() {
       )}
 
       {activeTab === 'categories' && (
-        <LuxuryCard className="p-6 space-y-5">
-          <div className="flex items-center justify-between border-b border-[#F7F4ED]/10 pb-4">
+        <LuxuryCard className="p-5 sm:p-6 space-y-5">
+          <div className="flex items-center justify-between border-b border-[#EAF1FC] pb-4">
             <div>
-              <h2 className="font-display text-xl font-bold text-[#F7F4ED]">
+              <h2 className="font-display text-xl font-extrabold text-[#08265C]">
                 التصنيفات الفنية الأساسية (10 تصنيفات)
               </h2>
-              <p className="mt-1 text-xs text-[#929292]">
+              <p className="mt-1 text-xs text-[#718096]">
                 يُفعل الإدراج والتعديل والحذف الديناميكي في قاعدة البيانات في المرحلة الثالثة (PHASE 3) دون الحاجة لتعديل الكود.
               </p>
             </div>
-            <Layers className="h-5 w-5 text-[#C6A15B]" />
+            <Layers className="h-5 w-5 text-[#104A9C]" />
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {FOUNDATIONAL_CATEGORIES.map((cat) => (
               <div
                 key={cat.slug}
-                className="flex items-center gap-3.5 rounded-xl border border-[#F7F4ED]/10 bg-[#101010] p-4"
+                className="flex items-center gap-3.5 rounded-xl border border-[#EAF1FC] bg-[#F7F9FD] p-4 transition hover:border-[#104A9C]/35"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C6A15B]/35 bg-[#191919]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#EAF1FC] bg-[#FFFFFF] shadow-xs">
                   <CategoryIcon iconKey={cat.iconKey} className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="font-display text-sm font-bold text-[#F7F4ED]">
+                  <p className="font-display text-sm font-extrabold text-[#08265C]">
                     {cat.nameAr}
                   </p>
-                  <p className="text-xs text-[#929292]">{cat.descriptionAr}</p>
+                  <p className="text-xs text-[#718096]">{cat.descriptionAr}</p>
                 </div>
               </div>
             ))}
           </div>
         </LuxuryCard>
+      )}
+
+      {activeTab === 'receipts' && (
+        <LuxuryEmptyState
+          icon={<Receipt className="h-6 w-6" />}
+          title="مركز التحقق من سندات التحويل البنكية"
+          description="لا تُعد صورة السند دليلاً تلقائياً على الدفع؛ تراجع الإدارة هنا كل سند مرفوع (قبول / رفض / طلب مستند إضافي) قبل قيد المبلغ في السجل المالي."
+        />
+      )}
+
+      {activeTab === 'reports' && (
+        <LuxuryEmptyState
+          icon={<BarChart3 className="h-6 w-6" />}
+          title="لوحة التقارير والإحصائيات التحليلية"
+          description="تعرض الحجوزات اليومية والشهرية، الإيرادات والعمولات بالريال اليمني والعملات المعتمدة، أفضل الفنانين، وأداء المكاتب فور بدء الحجوزات الفعلية."
+        />
       )}
 
       {(activeTab === 'artists' ||
@@ -423,7 +454,7 @@ export default function SuperAdminPortalPage() {
         <LuxuryEmptyState
           icon={<BadgeCheck className="h-6 w-6" />}
           title="قسم الإدارة مهيأ للربط بقاعدة البيانات"
-          description="لا توجد سجلات وهمية معروضة. سيتم ربط جداول الفنانين والمكاتب والمستخدمين وسندات التحويل والشكاوى فعلياً بقاعدة بيانات PostgreSQL في المراحل (PHASE 2 – PHASE 7)."
+          description="لا توجد سجلات وهمية معروضة. سيتم ربط جداول الفنانين والمكاتب والمستخدمين وسجل التدقيق والشكاوى فعلياً بقاعدة بيانات PostgreSQL في المراحل (PHASE 2 – PHASE 7)."
         />
       )}
     </PortalShell>
